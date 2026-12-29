@@ -314,7 +314,7 @@
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- =====================================================================
-         FLOATING GLASS HEADER WITH THEME STUDIO & GMAIL SYNC
+         FLOATING GLASS HEADER WITH THEME STUDIO & NUMERIC SYNC CODE
     ====================================================================== -->
     <header class="sticky top-0 z-30 t-bg-glass border-b t-border">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
@@ -343,7 +343,7 @@
                 <button onclick="setTheme('chrome')" data-theme-btn="chrome" data-magnetic title="Cyber Y2K Chrome" class="theme-dot w-6 h-6 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: linear-gradient(135deg, #F2F4F8 50%, #1D4ED8 50%);"></button>
             </div>
 
-            <!-- Actions: Add Title + Mobile Theme Popover + Gmail Account -->
+            <!-- Actions: Add Title + Mobile Theme Popover + Numeric Sync Code -->
             <div class="flex items-center gap-2 sm:gap-2.5">
                 <div class="relative lg:hidden">
                     <button onclick="toggleMobileThemeMenu()" class="w-10 h-10 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary shadow-xs" title="Switch Theme">
@@ -383,55 +383,18 @@
                     <span>Auto-Detect & Add</span>
                 </button>
 
-                <!-- Auth Profile / Gmail Sign-In Button -->
+                <!-- Number-Only Sync Code Button -->
                 <div id="auth-area" class="relative">
                     <button 
-                        id="gmail-login-btn"
-                        onclick="handleGoogleSignIn()"
+                        id="sync-code-header-btn"
+                        onclick="openSyncCodeModal()"
                         data-magnetic
                         class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full t-bg-card border t-border t-text-primary text-xs sm:text-sm font-semibold transition shadow-xs"
-                        title="Sign in with Gmail to sync across all devices"
+                        title="Sync across devices with your 16-digit numeric code"
                     >
-                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-                            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
-                            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Gmail Sync</span>
+                        <i data-lucide="key-round" class="w-4 h-4 t-accent-text shrink-0"></i>
+                        <span id="header-sync-label" class="hidden sm:inline">Sync Code</span>
                     </button>
-
-                    <!-- Logged In User Pill -->
-                    <div id="user-profile-pill" class="hidden flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full t-bg-card border t-border shadow-xs cursor-pointer" onclick="toggleUserDropdown()">
-                        <img id="user-avatar" src="" alt="Profile" class="w-7 h-7 rounded-full object-cover border t-border">
-                        <div class="hidden sm:block text-left">
-                            <p id="user-name" class="text-xs font-bold t-text-primary leading-tight max-w-[110px] truncate">Cinephile</p>
-                            <p id="sync-badge-text" class="mono-meta text-[10px] text-emerald-500 font-semibold leading-tight flex items-center gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> Synced
-                            </p>
-                        </div>
-                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 t-text-muted"></i>
-                    </div>
-
-                    <!-- User Account Dropdown -->
-                    <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl t-bg-card border t-border t-shadow-float p-3 z-50">
-                        <div class="pb-2.5 mb-2.5 border-b t-border">
-                            <p id="dropdown-user-name" class="text-sm font-bold t-text-primary truncate">User</p>
-                            <p id="dropdown-user-email" class="mono-meta text-[11px] t-text-muted truncate">user@gmail.com</p>
-                        </div>
-                        <button onclick="openGmailSyncModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80 flex items-center gap-2 transition">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-500"></i>
-                            Sync Code & Backup
-                        </button>
-                        <button onclick="clearArchiveConfirm()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 flex items-center gap-2 mt-1 transition">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            Clear All Titles
-                        </button>
-                        <button onclick="handleSignOut()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 flex items-center gap-2 mt-1 transition">
-                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                            Sign Out
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>
@@ -457,12 +420,12 @@
                 </h2>
 
                 <p class="text-sm sm:text-base t-text-secondary mt-4 max-w-xl mx-auto leading-relaxed">
-                    Your blank canvas for global cinema. Auto-detect any movie, series, or anime in milliseconds and sync your personal diary with Gmail.
+                    Your blank canvas for global cinema. Auto-detect any movie, series, or anime in milliseconds and sync across devices with a 16-digit code.
                 </p>
 
                 <div id="sync-status-banner" class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full t-bg-card border t-border text-xs t-text-secondary shadow-xs">
                     <span class="w-2 h-2 rounded-full t-accent-bg animate-pulse"></span>
-                    <span>Blank archive ready — <button onclick="openGmailSyncModal()" class="underline font-bold t-accent-text">Link Gmail</button> to sync across devices.</span>
+                    <span>Blank archive ready — <button onclick="openSyncCodeModal()" class="underline font-bold t-accent-text">Open Sync Code</button> to sync across devices.</span>
                 </div>
             </div>
 
@@ -603,8 +566,8 @@
                     <button onclick="openAddModal()" class="px-5 py-2.5 rounded-full t-accent-bg text-xs font-bold transition">
                         + Auto-Detect & Add Title
                     </button>
-                    <button onclick="openGmailSyncModal()" class="px-4 py-2.5 rounded-full border t-border t-bg-elevated text-xs font-bold t-text-primary transition">
-                        Sync Existing Gmail Archive
+                    <button onclick="openSyncCodeModal()" class="px-4 py-2.5 rounded-full border t-border t-bg-elevated text-xs font-bold t-text-primary transition">
+                        Enter Sync Code
                     </button>
                 </div>
             </div>
@@ -612,144 +575,126 @@
     </main>
 
     <!-- =====================================================================
-         UNIVERSAL AUTO-DETECT & ADD MODAL (INSTANT + PROGRESSIVE STREAMING)
+         AUTO-DETECT & ADD TITLE MODAL (WITH MANUAL ENTRY SWITCH)
     ====================================================================== -->
     <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-        <div class="t-bg-card border t-border rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col t-shadow-float overflow-hidden">
-            <div class="px-6 py-5 border-b t-border flex items-center justify-between t-bg-elevated">
+        <div class="t-bg-card border t-border rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col t-shadow-float overflow-hidden">
+            <div class="px-6 py-5 border-b t-border flex items-center justify-between t-bg-elevated shrink-0">
                 <div>
-                    <span class="mono-meta text-[10px] font-bold uppercase tracking-[0.2em] t-accent-text">Turbo Metadata Engine</span>
-                    <h3 class="editorial-title text-2xl font-bold t-text-primary">Auto-Detect Movie, Series, or Show</h3>
+                    <span class="mono-meta text-[10px] font-bold uppercase tracking-[0.2em] t-accent-text flex items-center gap-1.5">
+                        <i data-lucide="radar" class="w-3.5 h-3.5"></i> Multi-Language Auto-Detect
+                    </span>
+                    <h3 class="editorial-title text-2xl font-bold t-text-primary mt-0.5">Auto-Detect & Add</h3>
                 </div>
                 <button onclick="closeAddModal()" class="w-9 h-9 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary transition">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div class="p-6 pb-4 border-b t-border t-bg-card">
+            <div class="p-6 space-y-4 overflow-y-auto flex-1">
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <div class="relative flex-1">
-                        <i data-lucide="zap" class="w-4 h-4 t-accent-text absolute left-4 top-1/2 -translate-y-1/2"></i>
-                        <input 
-                            type="text" 
+                        <i data-lucide="search" class="w-4 h-4 t-text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            type="text"
                             id="universal-search-input"
-                            placeholder="Type any title — instant results stream as you type..."
-                            class="w-full pl-11 pr-4 py-3 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary placeholder:opacity-55 focus:outline-none focus:border-current"
+                            placeholder="Search Telugu, Tamil, Hindi, Korean, Japanese or English title..."
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary placeholder:opacity-55 focus:outline-none focus:border-current transition"
                         >
                     </div>
-                    <button 
-                        onclick="triggerUniversalSearch()"
+                    <button
+                        type="button"
                         id="search-detect-btn"
-                        class="px-5 py-3 rounded-2xl t-inverted text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0"
+                        onclick="triggerUniversalSearch()"
+                        class="px-5 py-3 rounded-2xl t-inverted text-xs font-bold flex items-center justify-center gap-2 shrink-0 transition"
                     >
                         <i data-lucide="radar" class="w-4 h-4 t-accent-text"></i>
                         <span>Detect</span>
                     </button>
                 </div>
-                <div id="search-speed-indicator" class="mono-meta text-[10px] t-text-muted mt-2 h-4"></div>
-            </div>
 
-            <div id="search-results-container" class="flex-1 overflow-y-auto p-6 space-y-3 t-bg-primary">
-                <div class="text-center py-10 t-text-muted">
-                    <i data-lucide="zap" class="w-10 h-10 mx-auto opacity-60 mb-2 stroke-[1.5]"></i>
-                    <p class="text-sm font-medium t-text-primary">Instant multi-source search across Movies, TV & Anime</p>
-                    <p class="text-xs t-text-muted mt-1">Auto-cancels slow requests in 2.5s and renders matches progressively.</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span id="search-speed-indicator" class="mono-meta text-[10px] uppercase tracking-wider t-text-muted">Ready — 9 global APIs armed</span>
+                    <button
+                        type="button"
+                        onclick="showManualEntryForm(document.getElementById('universal-search-input').value.trim())"
+                        class="mono-meta text-[11px] font-bold t-accent-text hover:underline"
+                    >
+                        + Add Manually
+                    </button>
                 </div>
-            </div>
 
-            <div class="px-6 py-3.5 t-bg-elevated border-t t-border flex items-center justify-between text-xs">
-                <span class="t-text-muted">Regional or custom title?</span>
-                <button onclick="showManualEntryForm()" class="font-bold t-accent-text hover:underline">
-                    + Add Custom Entry Manually
-                </button>
+                <div id="search-results-container" class="space-y-3">
+                    <div class="text-center py-8 t-bg-elevated/60 rounded-2xl border border-dashed t-border p-6">
+                        <p class="editorial-title text-lg font-bold t-text-primary">Search any movie, series, or anime</p>
+                        <p class="text-xs t-text-muted mt-1">
+                            Try <span class="mono-meta font-semibold">RRR</span>, <span class="mono-meta font-semibold">Kalki</span>, <span class="mono-meta font-semibold">Leo</span>, <span class="mono-meta font-semibold">Vikram</span>, <span class="mono-meta font-semibold">Mirzapur</span>, or <span class="mono-meta font-semibold">Parasite</span>.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- =====================================================================
-         GMAIL CLOUD SYNC & BACKUP CODE MODAL (SANDBOX-PROOF)
+         NUMBER-ONLY 16-DIGIT SYNC CODE MODAL
     ====================================================================== -->
-    <div id="gmail-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div id="sync-code-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
         <div class="t-bg-card border t-border rounded-3xl max-w-md w-full t-shadow-float overflow-hidden">
             <div class="px-6 py-5 border-b t-border flex items-center justify-between t-bg-elevated">
                 <div>
                     <span class="mono-meta text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500 flex items-center gap-1.5">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Cross-Device Ledger
                     </span>
-                    <h3 class="editorial-title text-2xl font-bold t-text-primary mt-0.5">Gmail Cloud Sync</h3>
+                    <h3 class="editorial-title text-2xl font-bold t-text-primary mt-0.5">Sync Code</h3>
                 </div>
-                <button onclick="closeGmailSyncModal()" class="w-9 h-9 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary transition">
+                <button onclick="closeSyncCodeModal()" class="w-9 h-9 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary transition">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+            <div class="p-6 space-y-5">
+                <!-- Your Personal 16-Digit Code -->
                 <div class="space-y-3">
-                    <p class="text-xs t-text-secondary leading-relaxed">
-                        Link your <strong>Gmail address</strong> to sync your watchlist across devices—even inside restricted browser previews.
-                    </p>
-                    <form onsubmit="handleDirectGmailLink(event)" class="space-y-2.5">
-                        <div class="relative">
-                            <i data-lucide="mail" class="w-4 h-4 t-text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input 
-                                type="email" 
-                                id="gmail-address-input" 
-                                required 
-                                placeholder="yourname@gmail.com"
-                                class="w-full pl-10 pr-4 py-3 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary placeholder:opacity-55 focus:outline-none focus:border-current"
-                            >
-                        </div>
-                        <button type="submit" id="direct-gmail-btn" class="w-full py-3 rounded-2xl t-accent-bg text-xs font-bold uppercase tracking-wider shadow-xs flex items-center justify-center gap-2 transition">
-                            <i data-lucide="cloud-check" class="w-4 h-4"></i>
-                            <span>Link Gmail & Sync Now</span>
+                    <div class="flex items-center justify-between">
+                        <span class="mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted">Your 16-Digit Sync Code</span>
+                        <span id="sync-live-status" class="mono-meta text-[10px] text-emerald-500 font-semibold">Auto-Syncing</span>
+                    </div>
+
+                    <div id="my-sync-code-display" class="w-full py-4 px-4 rounded-2xl t-bg-elevated border t-border text-center mono-meta text-lg sm:text-xl font-bold tracking-[0.14em] t-text-primary select-all">
+                        0000 0000 0000 0000
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="copySyncCode()" class="py-2.5 px-3 rounded-xl t-accent-bg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy Sync Code</span>
                         </button>
-                    </form>
+                        <button type="button" onclick="generateNewSyncCode()" class="py-2.5 px-3 rounded-xl t-bg-elevated border t-border text-xs font-semibold t-text-primary flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 t-accent-text"></i>
+                            <span>New Code</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="relative flex items-center justify-center">
                     <div class="border-t t-border w-full"></div>
-                    <span class="px-3 t-bg-card mono-meta text-[10px] uppercase tracking-widest t-text-muted">Or OAuth</span>
+                    <span class="px-3 t-bg-card mono-meta text-[10px] uppercase tracking-widest t-text-muted">Or Load Code</span>
                     <div class="border-t t-border w-full"></div>
                 </div>
 
-                <button 
-                    type="button"
-                    onclick="triggerGoogleOAuthPopup()"
-                    class="w-full py-2.5 px-4 rounded-2xl t-bg-elevated border t-border t-text-primary text-xs font-bold flex items-center justify-center gap-2.5 hover:opacity-90 transition"
-                >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-                        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
-                        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                    </svg>
-                    <span>Continue with Google Popup</span>
-                </button>
-
-                <div class="pt-4 border-t t-border space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted">Portable Sync Code & Backup</span>
-                        <span class="mono-meta text-[10px] t-accent-text font-semibold">Instant Export</span>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="copySyncCode()" class="py-2.5 px-3 rounded-xl t-bg-elevated border t-border text-xs font-semibold t-text-primary flex items-center justify-center gap-1.5 hover:opacity-85 transition">
-                            <i data-lucide="copy" class="w-3.5 h-3.5 t-accent-text"></i>
-                            <span>Copy Sync Code</span>
-                        </button>
-                        <button type="button" onclick="downloadJsonBackup()" class="py-2.5 px-3 rounded-xl t-bg-elevated border t-border text-xs font-semibold t-text-primary flex items-center justify-center gap-1.5 hover:opacity-85 transition">
-                            <i data-lucide="download" class="w-3.5 h-3.5 t-accent-text"></i>
-                            <span>Export JSON</span>
-                        </button>
-                    </div>
-                    <div class="flex gap-2 pt-1">
+                <!-- Paste Sync Code Box -->
+                <div class="space-y-2.5">
+                    <label for="import-sync-code-input" class="block mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted">Paste Sync Code</label>
+                    <div class="flex gap-2">
                         <input 
                             type="text" 
                             id="import-sync-code-input" 
-                            placeholder="Paste Sync Code or JSON here..." 
-                            class="flex-1 px-3 py-2 rounded-xl t-bg-elevated border t-border text-xs t-text-primary placeholder:opacity-55 focus:outline-none"
+                            placeholder="1234 5678 9012 3456" 
+                            class="flex-1 px-3.5 py-2.5 rounded-xl t-bg-elevated border t-border text-xs mono-meta t-text-primary placeholder:opacity-55 focus:outline-none focus:border-current"
                         >
-                        <button type="button" onclick="importSyncCode()" class="px-3.5 py-2 rounded-xl t-inverted text-xs font-bold shrink-0">
-                            Restore
+                        <button type="button" onclick="importSyncCode()" class="px-4 py-2.5 rounded-xl t-inverted text-xs font-bold shrink-0 transition">
+                            Restore / Sync
                         </button>
                     </div>
                 </div>
@@ -766,7 +711,7 @@
     </aside>
 
     <!-- =====================================================================
-         APP LOGIC: ZERO-PRELOAD, TURBO SEARCH, BUTTER CURSOR & GMAIL SYNC
+         APP LOGIC: ZERO-PRELOAD, TURBO SEARCH, BUTTER CURSOR & SYNC CODE
     ====================================================================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -774,9 +719,6 @@
             getAuth, 
             signInAnonymously, 
             signInWithCustomToken, 
-            GoogleAuthProvider, 
-            signInWithPopup, 
-            signOut, 
             onAuthStateChanged 
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { 
@@ -784,9 +726,7 @@
             doc, 
             setDoc, 
             getDoc,
-            deleteDoc, 
-            onSnapshot, 
-            collection 
+            onSnapshot
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // -----------------------------------------------------------------
@@ -946,12 +886,7 @@
 
             if (!silent) showToast(`Theme switched to ${THEME_NAMES[themeKey]}`, 'info');
 
-            if (db && currentUser && (!currentUser.isAnonymous || linkedGmailAddress)) {
-                try {
-                    const prefRef = doc(db, ...getUserCollectionBase(), 'preferences', 'ui');
-                    await setDoc(prefRef, { theme: themeKey, updatedAt: Date.now() }, { merge: true });
-                } catch (err) {}
-            }
+            syncArchiveToCode(getOrCreateSyncCode());
         };
 
         window.toggleMobileThemeMenu = function () {
@@ -965,17 +900,17 @@
         }
 
         // -----------------------------------------------------------------
-        // 4. FIREBASE + SANDBOX-PROOF GMAIL SYNC (ZERO PRELOADED SHOWS)
+        // 4. NUMBER-ONLY 16-DIGIT SYNC CODE ENGINE
         // -----------------------------------------------------------------
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'cinearchive-global';
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
 
         const LOCAL_STORAGE_ITEMS_KEY = 'cinearchive_items_v3';
-        const LOCAL_STORAGE_EMAIL_KEY = 'cinearchive_linked_gmail';
+        const LOCAL_STORAGE_SYNC_CODE_KEY = 'cinearchive_sync_code';
+        const LOCAL_STORAGE_SYNC_VAULT_KEY = 'cinearchive_sync_vault';
 
         let app = null, auth = null, db = null, currentUser = null;
         let unsubscribeSnapshot = null;
-        let linkedGmailAddress = null;
 
         let state = {
             items: loadLocalItems(),
@@ -997,24 +932,77 @@
             try { localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(items)); } catch (e) {}
         }
 
-        function normalizeEmailKey(email) {
-            return String(email || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_');
+        function formatSyncCode(digits) {
+            const clean = String(digits || '').replace(/\D/g, '').slice(0, 16);
+            return clean.replace(/(\d{4})(?=\d)/g, '$1 ');
         }
 
-        function getUserCollectionBase() {
-            if (linkedGmailAddress) {
-                return ['artifacts', appId, 'public', 'data', 'users_by_email_' + normalizeEmailKey(linkedGmailAddress)];
+        function generate16DigitCode() {
+            let digits = '';
+            if (window.crypto && window.crypto.getRandomValues) {
+                const arr = new Uint8Array(16);
+                window.crypto.getRandomValues(arr);
+                for (let i = 0; i < 16; i++) digits += (arr[i] % 10);
+            } else {
+                for (let i = 0; i < 16; i++) digits += Math.floor(Math.random() * 10);
             }
-            return ['artifacts', appId, 'users', currentUser.uid];
+            if (digits[0] === '0') digits = String(1 + Math.floor(Math.random() * 9)) + digits.slice(1);
+            return digits;
+        }
+
+        function getOrCreateSyncCode() {
+            try {
+                const existing = (localStorage.getItem(LOCAL_STORAGE_SYNC_CODE_KEY) || '').replace(/\D/g, '');
+                if (existing.length === 16) return existing;
+                const fresh = generate16DigitCode();
+                localStorage.setItem(LOCAL_STORAGE_SYNC_CODE_KEY, fresh);
+                return fresh;
+            } catch (e) {
+                return generate16DigitCode();
+            }
+        }
+
+        function saveToLocalSyncVault(digitsOnly, payload) {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_SYNC_VAULT_KEY);
+                const vault = raw ? JSON.parse(raw) : {};
+                vault[digitsOnly] = payload;
+                localStorage.setItem(LOCAL_STORAGE_SYNC_VAULT_KEY, JSON.stringify(vault));
+            } catch (e) {}
+        }
+
+        function loadFromLocalSyncVault(digitsOnly) {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_SYNC_VAULT_KEY);
+                if (!raw) return null;
+                const vault = JSON.parse(raw);
+                return vault[digitsOnly] || null;
+            } catch (e) { return null; }
+        }
+
+        async function syncArchiveToCode(digitsOnly) {
+            if (!digitsOnly) return;
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'espresso';
+            const payload = {
+                code: digitsOnly,
+                items: state.items,
+                theme: currentTheme,
+                updatedAt: Date.now()
+            };
+            saveToLocalSyncVault(digitsOnly, payload);
+            if (db && currentUser) {
+                try {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'sync_codes', digitsOnly);
+                    await setDoc(ref, payload, { merge: true });
+                } catch (err) {
+                    console.warn('Sync code cloud write fallback:', err);
+                }
+            }
         }
 
         async function initFirebase() {
-            try {
-                const savedEmail = localStorage.getItem(LOCAL_STORAGE_EMAIL_KEY);
-                if (savedEmail) linkedGmailAddress = savedEmail.toLowerCase();
-            } catch (e) {}
-
-            updateAuthUI(null);
+            const activeCode = getOrCreateSyncCode();
+            updateSyncUI(activeCode, false);
             renderAll();
 
             if (!firebaseConfig) return;
@@ -1032,65 +1020,37 @@
 
                 onAuthStateChanged(auth, async (user) => {
                     currentUser = user;
-                    if (!user) {
-                        try { await signInAnonymously(auth); } catch (e) {}
-                        return;
-                    }
-                    if (!user.isAnonymous && user.email) {
-                        linkedGmailAddress = user.email.toLowerCase();
-                        try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, linkedGmailAddress); } catch (e) {}
-                    }
-                    updateAuthUI(user);
-                    subscribeToUserArchive(user);
-
-                    if (!user.isAnonymous || linkedGmailAddress) {
-                        try {
-                            const prefSnap = await getDoc(doc(db, ...getUserCollectionBase(), 'preferences', 'ui'));
-                            if (prefSnap.exists() && prefSnap.data().theme) {
-                                setTheme(prefSnap.data().theme, true);
-                            }
-                        } catch (e) {}
-                    }
+                    if (!user) return;
+                    const code = getOrCreateSyncCode();
+                    subscribeToSyncCode(code);
                 });
             } catch (err) {
                 console.warn("Firebase init fallback:", err);
-                setSyncBadge("Local Safe", false);
+                updateSyncUI(activeCode, false);
             }
         }
 
-        function setSyncBadge(label, isLive) {
-            const el = document.getElementById('sync-badge-text');
-            if (!el) return;
-            el.className = `mono-meta text-[10px] font-semibold leading-tight flex items-center gap-1 ${isLive ? 'text-emerald-500' : 't-accent-text'}`;
-            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500' : 't-accent-bg'} inline-block"></span> ${escapeHtml(label)}`;
-        }
-
-        function subscribeToUserArchive(user) {
-            if (!db || !user) return;
+        function subscribeToSyncCode(digitsOnly) {
+            if (!db || !currentUser || !digitsOnly) return;
             if (unsubscribeSnapshot) unsubscribeSnapshot();
 
-            const archiveCol = collection(db, ...getUserCollectionBase(), 'watchlist');
+            const ref = doc(db, 'artifacts', appId, 'public', 'data', 'sync_codes', digitsOnly);
             unsubscribeSnapshot = onSnapshot(
-                archiveCol,
-                (snapshot) => {
-                    const cloudItems = [];
-                    snapshot.forEach((docSnap) => cloudItems.push({ id: docSnap.id, ...docSnap.data() }));
-                    cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-
-                    const isLinked = !user.isAnonymous || Boolean(linkedGmailAddress);
-
-                    if (cloudItems.length === 0 && isLinked && state.items.length > 0) {
-                        // Push existing local items up to this Gmail account once
-                        syncLocalItemsToCloud(state.items);
-                    } else if (cloudItems.length > 0) {
-                        state.items = cloudItems;
-                        saveLocalItems(cloudItems);
-                    } else if (!isLinked) {
-                        state.items = loadLocalItems();
+                ref,
+                (docSnap) => {
+                    if (docSnap.exists()) {
+                        const data = docSnap.data();
+                        if (Array.isArray(data.items)) {
+                            state.items = data.items;
+                            saveLocalItems(data.items);
+                            saveToLocalSyncVault(digitsOnly, data);
+                        }
+                        if (data.theme) setTheme(data.theme, true);
+                    } else if (state.items.length > 0) {
+                        syncArchiveToCode(digitsOnly);
                     }
-
                     state.isCloudSynced = true;
-                    setSyncBadge(linkedGmailAddress ? "Cloud Synced" : "Live", true);
+                    updateSyncUI(digitsOnly, true);
                     renderAll();
 
                     if (state.selectedItemId) {
@@ -1101,222 +1061,121 @@
                 (err) => {
                     console.warn("Firestore listener fallback:", err);
                     state.isCloudSynced = false;
-                    setSyncBadge("Local Cached", false);
+                    updateSyncUI(digitsOnly, false);
                 }
             );
         }
 
-        async function syncLocalItemsToCloud(items) {
-            if (!db || !currentUser) return;
-            const base = getUserCollectionBase();
-            await Promise.allSettled(
-                items.map(item => setDoc(doc(db, ...base, 'watchlist', item.id), { ...item, updatedAt: item.updatedAt || Date.now() }, { merge: true }))
-            );
+        function updateSyncUI(digitsOnly, isLive) {
+            const formatted = formatSyncCode(digitsOnly);
+            const display = document.getElementById('my-sync-code-display');
+            const status = document.getElementById('sync-live-status');
+            const syncBanner = document.getElementById('sync-status-banner');
+            const headerLabel = document.getElementById('header-sync-label');
+
+            if (display) display.textContent = formatted;
+            if (status) {
+                status.textContent = isLive ? 'Cloud Synced' : 'Local Safe';
+                status.className = `mono-meta text-[10px] font-semibold ${isLive ? 'text-emerald-500' : 't-accent-text'}`;
+            }
+            if (headerLabel) headerLabel.textContent = 'Sync Code';
+            if (syncBanner) {
+                syncBanner.innerHTML = `
+                    <span class="w-2 h-2 rounded-full ${isLive ? 'bg-emerald-500' : 't-accent-bg animate-pulse'}"></span>
+                    <span>Sync Code: <strong class="mono-meta">${escapeHtml(formatted)}</strong> — <button onclick="openSyncCodeModal()" class="underline font-bold t-accent-text">Manage / Restore</button></span>
+                `;
+            }
         }
 
-        window.openGmailSyncModal = function () {
-            document.getElementById('user-dropdown').classList.add('hidden');
-            const modal = document.getElementById('gmail-sync-modal');
-            const input = document.getElementById('gmail-address-input');
-            if (linkedGmailAddress && input) input.value = linkedGmailAddress;
+        window.openSyncCodeModal = function () {
+            const code = getOrCreateSyncCode();
+            updateSyncUI(code, state.isCloudSynced);
+            const modal = document.getElementById('sync-code-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             lucide.createIcons();
-            setTimeout(() => { if (input) input.focus(); }, 60);
         };
 
-        window.closeGmailSyncModal = function () {
-            const modal = document.getElementById('gmail-sync-modal');
+        window.closeSyncCodeModal = function () {
+            const modal = document.getElementById('sync-code-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         };
 
-        window.handleGoogleSignIn = function () { openGmailSyncModal(); };
-
-        window.handleDirectGmailLink = async function (e) {
-            e.preventDefault();
-            const input = document.getElementById('gmail-address-input');
-            const email = (input.value || '').trim().toLowerCase();
-            if (!email || !email.includes('@')) {
-                showToast("Enter a valid Gmail address.", "warning");
-                return;
-            }
-
-            const btn = document.getElementById('direct-gmail-btn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span><span>Syncing...</span>`;
-
-            try {
-                linkedGmailAddress = email;
-                try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, email); } catch (err) {}
-
-                if (auth && !currentUser) {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
-
-                updateAuthUI(currentUser);
-                if (db && currentUser) {
-                    subscribeToUserArchive(currentUser);
-                    if (state.items.length > 0) await syncLocalItemsToCloud(state.items);
-                } else {
-                    saveLocalItems(state.items);
-                }
-
-                closeGmailSyncModal();
-                showToast(`Synced with ${email}`, "success");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="cloud-check" class="w-4 h-4"></i><span>Link Gmail & Sync Now</span>`;
-                lucide.createIcons();
-            }
+        window.generateNewSyncCode = async function () {
+            const fresh = generate16DigitCode();
+            try { localStorage.setItem(LOCAL_STORAGE_SYNC_CODE_KEY, fresh); } catch (e) {}
+            await syncArchiveToCode(fresh);
+            updateSyncUI(fresh, state.isCloudSynced);
+            if (db && currentUser) subscribeToSyncCode(fresh);
+            showToast(`New Sync Code: ${formatSyncCode(fresh)}`, 'success');
         };
 
-        window.triggerGoogleOAuthPopup = async function () {
-            if (!auth) {
-                document.getElementById('gmail-address-input')?.focus();
-                showToast("Enter your Gmail above for instant sync!", "info");
-                return;
-            }
+        window.copySyncCode = async function () {
             try {
-                const provider = new GoogleAuthProvider();
-                provider.setCustomParameters({ prompt: 'select_account' });
-                const result = await signInWithPopup(auth, provider);
-                if (result.user?.email) {
-                    linkedGmailAddress = result.user.email.toLowerCase();
-                    try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, linkedGmailAddress); } catch (e) {}
-                }
-                closeGmailSyncModal();
-                showToast(`Signed in as ${result.user.email || 'Cinephile'}!`, "success");
-            } catch (error) {
-                document.getElementById('gmail-address-input')?.focus();
-                showToast("Popup blocked by preview sandbox — link your Gmail directly above!", "info");
-            }
-        };
+                const digitsOnly = getOrCreateSyncCode();
+                const formatted = formatSyncCode(digitsOnly);
+                await syncArchiveToCode(digitsOnly);
+                updateSyncUI(digitsOnly, state.isCloudSynced);
 
-        window.copySyncCode = function () {
-            try {
-                const payload = JSON.stringify({ v: 1, email: linkedGmailAddress || '', items: state.items });
-                const encoded = 'CINE-' + btoa(unescape(encodeURIComponent(payload)));
                 const temp = document.createElement('textarea');
-                temp.value = encoded;
+                temp.value = formatted;
                 document.body.appendChild(temp);
                 temp.select();
                 document.execCommand('copy');
                 document.body.removeChild(temp);
-                showToast("Sync Code copied!", "success");
+
+                showToast(`Sync Code copied: ${formatted}`, "success");
             } catch (err) {
                 showToast("Could not copy Sync Code.", "warning");
             }
         };
 
-        window.downloadJsonBackup = function () {
-            try {
-                const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `CineArchive-${new Date().toISOString().slice(0, 10)}.json`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast("JSON Backup downloaded!", "success");
-            } catch (err) {
-                showToast("Backup failed.", "warning");
-            }
-        };
-
         window.importSyncCode = async function () {
             const raw = (document.getElementById('import-sync-code-input').value || '').trim();
-            if (!raw) return;
+            if (!raw) {
+                showToast("Paste a 16-digit sync code to restore.", "warning");
+                return;
+            }
+            const digitsOnly = raw.replace(/\D/g, '');
+            if (digitsOnly.length < 12 || digitsOnly.length > 16) {
+                showToast("Please enter a valid 16-digit numeric sync code.", "warning");
+                return;
+            }
+
             try {
-                let parsedItems = [];
-                if (raw.startsWith('CINE-')) {
-                    const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));
-                    parsedItems = Array.isArray(obj.items) ? obj.items : [];
-                    if (obj.email && !linkedGmailAddress) {
-                        linkedGmailAddress = obj.email.toLowerCase();
-                        try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, linkedGmailAddress); } catch (e) {}
-                        updateAuthUI(currentUser);
+                let record = null;
+                if (db && currentUser) {
+                    try {
+                        const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'sync_codes', digitsOnly));
+                        if (snap.exists()) record = snap.data();
+                    } catch (err) {
+                        console.warn('Firestore sync_code fetch fallback:', err);
                     }
-                } else {
-                    const obj = JSON.parse(raw);
-                    parsedItems = Array.isArray(obj) ? obj : (Array.isArray(obj.items) ? obj.items : []);
+                }
+                if (!record) record = loadFromLocalSyncVault(digitsOnly);
+                if (!record) {
+                    showToast("Sync Code not found. Check the digits and try again.", "warning");
+                    return;
                 }
 
+                const parsedItems = Array.isArray(record.items) ? record.items : [];
                 state.items = parsedItems;
                 saveLocalItems(parsedItems);
-                renderAll();
-                if (db && currentUser) await syncLocalItemsToCloud(parsedItems);
 
+                try { localStorage.setItem(LOCAL_STORAGE_SYNC_CODE_KEY, digitsOnly); } catch (e) {}
+                if (record.theme) setTheme(record.theme, true);
+
+                updateSyncUI(digitsOnly, Boolean(db && currentUser));
+                if (db && currentUser) subscribeToSyncCode(digitsOnly);
+
+                renderAll();
                 document.getElementById('import-sync-code-input').value = '';
-                closeGmailSyncModal();
+                closeSyncCodeModal();
                 showToast(`Restored ${parsedItems.length} titles!`, "success");
             } catch (err) {
-                showToast("Invalid Sync Code or JSON.", "warning");
+                showToast("Could not restore this Sync Code.", "warning");
             }
-        };
-
-        window.handleSignOut = async function () {
-            linkedGmailAddress = null;
-            try { localStorage.removeItem(LOCAL_STORAGE_EMAIL_KEY); } catch (e) {}
-            document.getElementById('user-dropdown').classList.add('hidden');
-            if (auth) {
-                try { await signOut(auth); await signInAnonymously(auth); } catch (err) {}
-            }
-            updateAuthUI(currentUser);
-            showToast("Signed out of Gmail sync", "info");
-        };
-
-        window.clearArchiveConfirm = async function () {
-            document.getElementById('user-dropdown').classList.add('hidden');
-            const ids = state.items.map(i => i.id);
-            state.items = [];
-            saveLocalItems([]);
-            renderAll();
-            if (db && currentUser) {
-                const base = getUserCollectionBase();
-                await Promise.allSettled(ids.map(id => deleteDoc(doc(db, ...base, 'watchlist', id))));
-            }
-            showToast("Archive cleared to blank", "info");
-        };
-
-        function updateAuthUI(user) {
-            const loginBtn = document.getElementById('gmail-login-btn');
-            const profilePill = document.getElementById('user-profile-pill');
-            const syncBanner = document.getElementById('sync-status-banner');
-            const activeEmail = (user && !user.isAnonymous && user.email) ? user.email.toLowerCase() : linkedGmailAddress;
-
-            if (activeEmail) {
-                loginBtn.classList.add('hidden');
-                profilePill.classList.remove('hidden');
-                const name = (user && !user.isAnonymous && user.displayName) ? user.displayName : activeEmail.split('@')[0];
-                const avatar = (user && !user.isAnonymous && user.photoURL)
-                    ? user.photoURL
-                    : `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=10B981&color=fff`;
-
-                document.getElementById('user-name').textContent = name;
-                document.getElementById('user-avatar').src = avatar;
-                document.getElementById('dropdown-user-name').textContent = name;
-                document.getElementById('dropdown-user-email').textContent = activeEmail;
-
-                syncBanner.innerHTML = `
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <span>Synced to <strong>${escapeHtml(activeEmail)}</strong> — accessible anytime across devices.</span>
-                `;
-            } else {
-                loginBtn.classList.remove('hidden');
-                profilePill.classList.add('hidden');
-                syncBanner.innerHTML = `
-                    <span class="w-2 h-2 rounded-full t-accent-bg animate-pulse"></span>
-                    <span>Blank archive ready — <button onclick="openGmailSyncModal()" class="underline font-bold t-accent-text">Link Gmail</button> to sync across devices.</span>
-                `;
-            }
-        }
-
-        window.toggleUserDropdown = function () {
-            document.getElementById('user-dropdown').classList.toggle('hidden');
         };
 
         async function persistItem(item) {
@@ -1326,82 +1185,123 @@
             else state.items.unshift(payload);
             saveLocalItems(state.items);
             renderAll();
-
-            if (db && currentUser) {
-                try {
-                    await setDoc(doc(db, ...getUserCollectionBase(), 'watchlist', payload.id), payload, { merge: true });
-                } catch (err) {
-                    console.warn("Cloud write queued locally:", err);
-                }
-            }
+            syncArchiveToCode(getOrCreateSyncCode());
         }
 
         async function removeItem(id) {
             state.items = state.items.filter(i => i.id !== id);
             saveLocalItems(state.items);
             renderAll();
-
-            if (db && currentUser) {
-                try {
-                    await deleteDoc(doc(db, ...getUserCollectionBase(), 'watchlist', id));
-                } catch (err) {}
-            }
+            syncArchiveToCode(getOrCreateSyncCode());
         }
 
         // -----------------------------------------------------------------
         // 5. TURBO MULTI-LANGUAGE AUTO-DETECT (DEBOUNCED + ABORT + STREAMING)
         // -----------------------------------------------------------------
-        let detectedCandidates = [];
+        const universalInput = document.getElementById('universal-search-input');
         let activeSearchController = null;
         let searchDebounceTimer = null;
         const searchCache = new Map();
+        let detectedCandidates = [];
 
         window.openAddModal = function () {
             const modal = document.getElementById('add-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             lucide.createIcons();
-            setTimeout(() => document.getElementById('universal-search-input').focus(), 50);
+            setTimeout(() => universalInput?.focus(), 60);
         };
 
         window.closeAddModal = function () {
-            if (activeSearchController) activeSearchController.abort();
             const modal = document.getElementById('add-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            if (activeSearchController) {
+                activeSearchController.abort();
+                activeSearchController = null;
+            }
         };
 
-        const universalInput = document.getElementById('universal-search-input');
-        universalInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                clearTimeout(searchDebounceTimer);
-                triggerUniversalSearch();
-            }
-        });
-
-        universalInput.addEventListener('input', (e) => {
-            const q = e.target.value.trim();
+        universalInput?.addEventListener('input', () => {
             clearTimeout(searchDebounceTimer);
-            if (q.length < 2) {
-                document.getElementById('search-speed-indicator').textContent = '';
-                return;
-            }
-            searchDebounceTimer = setTimeout(() => triggerUniversalSearch(), 220);
+            const q = universalInput.value.trim();
+            if (q.length < 2) return;
+            searchDebounceTimer = setTimeout(() => {
+                window.triggerUniversalSearch();
+            }, 380);
         });
 
-        async function fetchWithTimeout(url, signal, timeoutMs = 2500) {
-            const timer = setTimeout(() => signal.abort && signal.abort(), timeoutMs);
+        universalInput?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                clearTimeout(searchDebounceTimer);
+                window.triggerUniversalSearch();
+            }
+        });
+
+        async function fetchWithTimeout(url, parentSignal, timeoutMs = 2500) {
+            const localController = new AbortController();
+            const onParentAbort = () => localController.abort();
+            if (parentSignal) {
+                if (parentSignal.aborted) localController.abort();
+                else parentSignal.addEventListener('abort', onParentAbort, { once: true });
+            }
+            const timer = setTimeout(() => localController.abort(), timeoutMs);
             try {
-                const res = await fetch(url, { signal });
+                const res = await fetch(url, { signal: localController.signal });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 return await res.json();
             } finally {
                 clearTimeout(timer);
+                if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+            }
+        }
+
+        async function searchWikipediaFilms(query, signal) {
+            try {
+                const enc = encodeURIComponent(`${query} film`);
+                const data = await fetchWithTimeout(
+                    `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${enc}&srlimit=5&format=json&origin=*`,
+                    signal,
+                    2500
+                );
+                const hits = data?.query?.search || [];
+                if (!hits.length) return [];
+
+                const titles = hits.map(h => h.title).join('|');
+                const detailData = await fetchWithTimeout(
+                    `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles)}&prop=pageimages|extracts&exintro=1&explaintext=1&exchars=220&piprop=thumbnail&pithumbsize=320&format=json&origin=*`,
+                    signal,
+                    2500
+                );
+                const pages = Object.values(detailData?.query?.pages || {});
+                return pages
+                    .filter(p => p && p.title && !p.missing)
+                    .map(p => {
+                        const cleanTitle = p.title.replace(/\s*\([^)]*film[^)]*\)/i, '').trim();
+                        const extract = (p.extract || '').trim();
+                        const yearMatch = (p.title + ' ' + extract).match(/\b(19|20)\d{2}\b/);
+                        return {
+                            tempId: 'wiki-' + p.pageid,
+                            title: cleanTitle,
+                            originalTitle: cleanTitle,
+                            year: yearMatch ? yearMatch[0] : '2024',
+                            language: detectLanguageFromMetadata(p.title, extract, '', true),
+                            format: 'Movie',
+                            genre: 'Regional / Global Film',
+                            totalEpisodes: 1,
+                            runtimeMins: 145,
+                            poster: p.thumbnail?.source || '',
+                            synopsis: extract || 'Detected via Wikipedia Film Archive.'
+                        };
+                    });
+            } catch (e) {
+                return [];
             }
         }
 
         window.triggerUniversalSearch = async function () {
-            const query = universalInput.value.trim();
+            const query = (universalInput?.value || '').trim();
             if (!query) return;
 
             if (activeSearchController) activeSearchController.abort();
@@ -1410,7 +1310,6 @@
 
             const cacheKey = query.toLowerCase();
             const speedEl = document.getElementById('search-speed-indicator');
-            const container = document.getElementById('search-results-container');
             const btn = document.getElementById('search-detect-btn');
             const t0 = performance.now();
 
@@ -1440,7 +1339,8 @@
             }
 
             let merged = [...localMatches];
-            const seenKeys = new Set(merged.map(r => `${r.format}-${r.title.toLowerCase()}`));
+            const normalizeKey = (format, title) => `${format}-${String(title || '').toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+            const seenKeys = new Set(merged.map(r => normalizeKey(r.format, r.title)));
 
             detectedCandidates = merged;
             renderSearchResults(merged, query);
@@ -1451,7 +1351,7 @@
 
             const addUnique = (arr) => {
                 for (const item of arr) {
-                    const key = `${item.format}-${item.title.toLowerCase()}`;
+                    const key = normalizeKey(item.format, item.title);
                     if (!seenKeys.has(key)) {
                         seenKeys.add(key);
                         merged.push(item);
@@ -1465,6 +1365,7 @@
 
             const enc = encodeURIComponent(query);
             const sources = [
+                // 1. TVMaze (Global + English + Korean/Indian series)
                 fetchWithTimeout(`https://api.tvmaze.com/search/shows?q=${enc}`, controller.signal, 2500)
                     .then(data => Array.isArray(data) ? data.slice(0, 6).map(entry => {
                         const s = entry.show;
@@ -1484,13 +1385,14 @@
                         };
                     }) : []),
 
-                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=in&media=movie&limit=5`, controller.signal, 2500)
+                // 2. iTunes India Movies (media=movie)
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=in&media=movie&limit=8`, controller.signal, 2500)
                     .then(data => (data?.results || []).map(m => ({
                         tempId: 'itin-' + m.trackId,
                         title: m.trackName,
                         originalTitle: m.trackName,
                         year: (m.releaseDate || '').slice(0, 4) || '2024',
-                        language: detectLanguageFromMetadata(m.trackName, m.longDescription || '', m.primaryGenreName || '', true),
+                        language: detectLanguageFromMetadata(m.trackName, `${m.longDescription || ''} ${m.artistName || ''}`, m.primaryGenreName || '', true),
                         format: 'Movie',
                         genre: m.primaryGenreName || 'Cinema',
                         totalEpisodes: 1,
@@ -1499,13 +1401,50 @@
                         synopsis: m.longDescription || m.shortDescription || 'Detected via iTunes India.'
                     }))),
 
-                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=us&media=movie&limit=5`, controller.signal, 2500)
+                // 3. iTunes India Movies (entity=movie for deeper Telugu/Tamil hits)
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=in&entity=movie&limit=8`, controller.signal, 2500)
+                    .then(data => (data?.results || []).map(m => ({
+                        tempId: 'itine-' + m.trackId,
+                        title: m.trackName,
+                        originalTitle: m.trackName,
+                        year: (m.releaseDate || '').slice(0, 4) || '2024',
+                        language: detectLanguageFromMetadata(m.trackName, `${m.longDescription || ''} ${m.artistName || ''}`, m.primaryGenreName || '', true),
+                        format: 'Movie',
+                        genre: m.primaryGenreName || 'Cinema',
+                        totalEpisodes: 1,
+                        runtimeMins: m.trackTimeMillis ? Math.round(m.trackTimeMillis / 60000) : 140,
+                        poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '400x400bb') : '',
+                        synopsis: m.longDescription || m.shortDescription || 'Detected via iTunes India.'
+                    }))),
+
+                // 4. iTunes India TV Shows
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=in&media=tvShow&limit=6`, controller.signal, 2500)
+                    .then(data => (data?.results || []).map(s => {
+                        const title = s.collectionName || s.trackName || '';
+                        const desc = s.longDescription || s.shortDescription || '';
+                        return {
+                            tempId: 'itintv-' + (s.collectionId || s.trackId),
+                            title,
+                            originalTitle: title,
+                            year: (s.releaseDate || '').slice(0, 4) || '2024',
+                            language: detectLanguageFromMetadata(title, `${desc} ${s.artistName || ''}`, s.primaryGenreName || '', true),
+                            format: 'Series',
+                            genre: s.primaryGenreName || 'Series',
+                            totalEpisodes: s.trackCount || 10,
+                            runtimeMins: 45,
+                            poster: s.artworkUrl100 ? s.artworkUrl100.replace('100x100bb', '400x400bb') : '',
+                            synopsis: desc || 'Detected via iTunes India TV.'
+                        };
+                    })).then(list => list.filter(x => x.title)),
+
+                // 5. iTunes US Movies
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=us&media=movie&limit=6`, controller.signal, 2500)
                     .then(data => (data?.results || []).map(m => ({
                         tempId: 'itus-' + m.trackId,
                         title: m.trackName,
                         originalTitle: m.trackName,
                         year: (m.releaseDate || '').slice(0, 4) || '2024',
-                        language: detectLanguageFromMetadata(m.trackName, m.longDescription || '', m.primaryGenreName || '', false),
+                        language: detectLanguageFromMetadata(m.trackName, `${m.longDescription || ''} ${m.artistName || ''}`, m.primaryGenreName || '', false),
                         format: 'Movie',
                         genre: m.primaryGenreName || 'Feature Film',
                         totalEpisodes: 1,
@@ -1514,6 +1453,46 @@
                         synopsis: m.longDescription || m.shortDescription || 'Detected via iTunes US.'
                     }))),
 
+                // 6. iTunes US TV Shows
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=us&media=tvShow&limit=5`, controller.signal, 2500)
+                    .then(data => (data?.results || []).map(s => {
+                        const title = s.collectionName || s.trackName || '';
+                        const desc = s.longDescription || s.shortDescription || '';
+                        return {
+                            tempId: 'itustv-' + (s.collectionId || s.trackId),
+                            title,
+                            originalTitle: title,
+                            year: (s.releaseDate || '').slice(0, 4) || '2024',
+                            language: detectLanguageFromMetadata(title, `${desc} ${s.artistName || ''}`, s.primaryGenreName || '', false),
+                            format: 'Series',
+                            genre: s.primaryGenreName || 'Series',
+                            totalEpisodes: s.trackCount || 10,
+                            runtimeMins: 45,
+                            poster: s.artworkUrl100 ? s.artworkUrl100.replace('100x100bb', '400x400bb') : '',
+                            synopsis: desc || 'Detected via iTunes US TV.'
+                        };
+                    })).then(list => list.filter(x => x.title)),
+
+                // 7. iTunes Korea Movies
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=kr&media=movie&limit=5`, controller.signal, 2500)
+                    .then(data => (data?.results || []).map(m => ({
+                        tempId: 'itkr-' + m.trackId,
+                        title: m.trackName,
+                        originalTitle: m.trackName,
+                        year: (m.releaseDate || '').slice(0, 4) || '2024',
+                        language: 'Korean',
+                        format: 'Movie',
+                        genre: m.primaryGenreName || 'Korean Cinema',
+                        totalEpisodes: 1,
+                        runtimeMins: m.trackTimeMillis ? Math.round(m.trackTimeMillis / 60000) : 120,
+                        poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '400x400bb') : '',
+                        synopsis: m.longDescription || m.shortDescription || 'Detected via iTunes Korea.'
+                    }))),
+
+                // 8. Wikipedia Film Lookup (Regional Telugu/Tamil movie backup with thumbnails)
+                searchWikipediaFilms(query, controller.signal),
+
+                // 9. Jikan Anime
                 fetchWithTimeout(`https://api.jikan.moe/v4/anime?q=${enc}&limit=4`, controller.signal, 2500)
                     .then(data => (data?.data || []).map(a => ({
                         tempId: 'mal-' + a.mal_id,
@@ -1547,12 +1526,12 @@
 
         function detectLanguageFromMetadata(title, desc, genre, isIndiaStore) {
             const text = `${title} ${desc} ${genre}`.toLowerCase();
-            if (/[\u0C00-\u0C7F]/.test(text) || /\b(telugu|tollywood|hyderabad|rajamouli|prabhas|allu arjun|kalki|pushpa|salaar)\b/.test(text)) return 'Telugu';
-            if (/[\u0900-\u097F]/.test(text) || /\b(hindi|bollywood|mumbai|mirzapur|panchayat|stree|jawan|pathaan)\b/.test(text)) return 'Hindi';
-            if (/[\uAC00-\uD7AF]/.test(text) || /\b(korean|seoul|k-drama|squid game|queen of tears)\b/.test(text)) return 'Korean';
-            if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(text) || /\b(japanese|tokyo|anime|manga)\b/.test(text)) return 'Japanese';
-            if (/[\u0B80-\u0BFF]/.test(text) || /\b(tamil|kollywood|chennai|vikram|jailer|leo)\b/.test(text)) return 'Tamil';
-            if (isIndiaStore && /\b(indian|india)\b/.test(text)) return 'Hindi';
+            if (/[\u0B80-\u0BFF]/.test(text) || /\b(tamil|kollywood|chennai|vijay|ajith|rajinikanth|kamal haasan|suriya|dhanush|karthi|vikram|sivakarthikeyan|vijay sethupathi|simbu|silambarasan|arya|jayam ravi|vishal|lokesh|lokesh kanagaraj|nelson|vetrimaaran|maniratnam|mani ratnam|ar rahman|anirudh|yuvan|ilayaraja|atlee|pa ranjith|mari selvaraj|gautham menon|shankar|leo|jailer|master|kaithi|ps1|ps2|ponniyin selvan|amaran|goat|vettaiyan|viduthalai|maharaja|thunivu|varisu|soorarai pottru|jai bhim|asuran|vada chennai|96|thuppakki|enthiran|kaththi|mersal|bigil|doctor|don|love today|dada|parking|meiyazhagan|raayan|indian 2|kanguva|vaaranam aayiram|vinnaithaandi varuvaayaa|nayakan|thalapathi|baasha|padayappa|anniayan|sivaji|mankatha|thalaivaa)\b/.test(text)) return 'Tamil';
+            if (/[\u0C00-\u0C7F]/.test(text) || /\b(telugu|tollywood|hyderabad|rajamouli|ss rajamouli|trivikram|sukumar|prashanth neel|sandeep reddy vanga|koratala siva|boyapati|nag ashwin|prabhas|allu arjun|mahesh babu|jr ntr|ram charan|pawan kalyan|chiranjeevi|balakrishna|nagarjuna|venkatesh|nani|vijay deverakonda|ravi teja|sharwanand|varun tej|ram pothineni|siddharth|dulquer|sai pallavi|keerthy suresh|samantha|rashmika|mrunal|devi sri prasad|dsp|thaman|mm keeravani|kalki|kalki 2898|pushpa|salaar|rrr|baahubali|devara|hi nanna|sita ramam|arjun reddy|guntur kaaram|hanuman|hanu-man|eega|magadheera|pokiri|athadu|jersey|mahanati|rangasthalam|devadasu|bro|og|game changer|tillu|dj tillu|dasara|karthikeya|major|sarkaru vaari paata|ala vaikunthapurramuloo|sarileru neekevvaru|bheemla nayak|akhanda|veera simha reddy|waltair veerayya|kushi|family star|lucky baskhar|saripodhaa sanivaaram|ante sundaraniki|fidaa|geetha govindam|bommarillu|nuvvostanante nenoddantana|khaleja|julayi|attarintiki daredi|mirchi|chatrapathi|vikramarkudu|arya|bunny|okkadunnadu|okkadu|simhadri|tagore|indra|siva|shiva|maya bazaar|shankarabharanam)\b/.test(text)) return 'Telugu';
+            if (/[\u0900-\u097F]/.test(text) || /\b(hindi|bollywood|mumbai|shah rukh|srk|salman|aamir|ranbir|ranveer|alia bhatt|deepika|hrithik|rajkumar hirani|anurag kashyap|mirzapur|panchayat|sacred games|family man|stree|jawan|pathaan|animal|dangal|3 idiots|tumbbad|lapataa ladies|12th fail)\b/.test(text)) return 'Hindi';
+            if (/[\uAC00-\uD7AF]/.test(text) || /\b(korean|korea|seoul|k-drama|kdrama|bong joon|park chan-wook|song kang-ho|lee jung-jae|gong yoo|hyun bin|park seo-joon|iu|kim soo-hyun|squid game|parasite|oldboy|train to busan|queen of tears|crash landing|goblin|all of us are dead|vincenzo|the glory|my name|kingdom|moving)\b/.test(text)) return 'Korean';
+            if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(text) || /\b(japanese|japan|tokyo|anime|manga|miyazaki|ghibli|shinkai|attack on titan|jujutsu kaisen|demon slayer|one piece|naruto|death note)\b/.test(text)) return 'Japanese';
+            if (isIndiaStore && /\b(indian|india|bollywood|desi)\b/.test(text)) return 'Hindi';
             return 'English';
         }
 
@@ -1587,7 +1566,7 @@
                 <div class="flex items-start gap-4 p-3.5 rounded-2xl t-bg-card border t-border transition shadow-xs">
                     <div class="w-16 h-24 rounded-xl overflow-hidden t-inverted shrink-0 relative">
                         ${item.poster 
-                            ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">`
+                            ? `<img src="${item.poster}" loading="lazy" alt="${escapeHtml(item.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">`
                             : ''
                         }
                         <div style="${item.poster ? 'display:none;' : 'display:flex;'}" class="w-full h-full t-inverted p-1.5 flex-col items-center justify-center text-center">
@@ -1619,24 +1598,38 @@
                 id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
                 title: candidate.title,
                 originalTitle: candidate.originalTitle || candidate.title,
-                year: candidate.year,
-                language: candidate.language,
-                format: candidate.format,
-                genre: candidate.genre,
-                status,
+                year: candidate.year || '2024',
+                language: candidate.language || 'English',
+                format: candidate.format || 'Movie',
+                genre: candidate.genre || `${candidate.language || 'Global'} ${candidate.format || 'Movie'}`,
+                status: status || 'Watchlist',
                 rating: status === 'Watched' ? 5 : 0,
                 favorite: false,
                 dateNight: false,
-                episodesWatched: status === 'Watched' ? candidate.totalEpisodes : (status === 'Watching' ? 1 : 0),
+                episodesWatched: status === 'Watched' ? (candidate.totalEpisodes || 1) : 0,
                 totalEpisodes: candidate.totalEpisodes || 1,
-                runtimeMins: candidate.runtimeMins || 120,
+                runtimeMins: candidate.runtimeMins || (candidate.format === 'Movie' ? 140 : 45),
                 poster: candidate.poster || '',
-                synopsis: candidate.synopsis,
+                synopsis: candidate.synopsis || '',
                 notes: ''
             };
             await persistItem(newItem);
             closeAddModal();
-            showToast(`Added "${newItem.title}" (${newItem.language})!`, "success");
+            showToast(`Added "${newItem.title}" to ${newItem.status}!`, "success");
+        };
+
+        window.toggleManualFormatField = function () {
+            const fmt = document.getElementById('man-format')?.value || 'Movie';
+            const runtimeWrap = document.getElementById('man-runtime-wrap');
+            const epsWrap = document.getElementById('man-eps-wrap');
+            if (!runtimeWrap || !epsWrap) return;
+            if (fmt === 'Movie') {
+                runtimeWrap.classList.remove('hidden');
+                epsWrap.classList.add('hidden');
+            } else {
+                runtimeWrap.classList.add('hidden');
+                epsWrap.classList.remove('hidden');
+            }
         };
 
         window.showManualEntryForm = function (prefillTitle = '') {
@@ -1662,7 +1655,7 @@
                         </div>
                         <div>
                             <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Format</label>
-                            <select id="man-format" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                            <select id="man-format" onchange="toggleManualFormatField()" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
                                 <option value="Movie">Movie</option>
                                 <option value="Series">Series</option>
                                 <option value="Show/Anime">Show / Anime</option>
@@ -1680,7 +1673,11 @@
                             <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Year</label>
                             <input type="text" id="man-year" value="2025" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
                         </div>
-                        <div>
+                        <div id="man-runtime-wrap">
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Runtime (minutes)</label>
+                            <input type="number" id="man-runtime" value="140" min="1" placeholder="e.g. 150" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                        </div>
+                        <div id="man-eps-wrap" class="hidden">
                             <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Episodes</label>
                             <input type="number" id="man-eps" value="1" min="1" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
                         </div>
@@ -1692,6 +1689,7 @@
                     </div>
                 </form>
             `;
+            toggleManualFormatField();
         };
 
         window.submitManualEntry = async function (e) {
@@ -1701,7 +1699,9 @@
             const format = document.getElementById('man-format').value;
             const status = document.getElementById('man-status').value;
             const year = document.getElementById('man-year').value.trim() || '2025';
-            const totalEpisodes = Math.max(1, parseInt(document.getElementById('man-eps').value, 10) || 1);
+            const isMovie = format === 'Movie';
+            const totalEpisodes = isMovie ? 1 : Math.max(1, parseInt(document.getElementById('man-eps')?.value, 10) || 1);
+            const runtimeMins = isMovie ? Math.max(1, parseInt(document.getElementById('man-runtime')?.value, 10) || 140) : 45;
             const notes = document.getElementById('man-notes').value.trim();
 
             await persistItem({
@@ -1710,7 +1710,7 @@
                 genre: `${language} ${format}`, status,
                 rating: status === 'Watched' ? 5 : 0, favorite: false, dateNight: false,
                 episodesWatched: status === 'Watched' ? totalEpisodes : 0,
-                totalEpisodes, runtimeMins: format === 'Movie' ? 140 : 45,
+                totalEpisodes, runtimeMins,
                 poster: '', synopsis: '', notes
             });
             closeAddModal();
