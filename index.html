@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="espresso">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineArchive — Global Watchlist & Cinema Journal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* =====================================================================
+           1. CURATED AESTHETIC THEME ENGINE (CSS CUSTOM PROPERTIES)
+        ====================================================================== */
+        :root,
+        [data-theme="espresso"] {
+            --bg-primary: #FAF6F0;
+            --bg-card: #FDFBF7;
+            --bg-elevated: #F2ECE1;
+            --bg-glass: rgba(250, 246, 240, 0.84);
+            --text-primary: #241B15;
+            --text-secondary: #5C4B3E;
+            --text-muted: #8C7A6B;
+            --accent: #C85A32;
+            --accent-hover: #A8472A;
+            --accent-soft: #F7E5DF;
+            --accent-contrast: #FFFFFF;
+            --border-subtle: rgba(36, 27, 21, 0.12);
+            --border-strong: rgba(36, 27, 21, 0.24);
+            --inverted-bg: #241B15;
+            --inverted-text: #FAF6F0;
+            --shadow-card: 0 12px 32px -10px rgba(36, 27, 21, 0.08);
+            --shadow-float: 0 24px 54px -12px rgba(36, 27, 21, 0.16);
+            --grain-color: rgba(36, 27, 21, 0.035);
+        }
+
+        [data-theme="cherry"] {
+            --bg-primary: #FFFDFD;
+            --bg-card: #FFF6F9;
+            --bg-elevated: #FCE7EF;
+            --bg-glass: rgba(255, 253, 253, 0.86);
+            --text-primary: #2A121B;
+            --text-secondary: #683446;
+            --text-muted: #9E687B;
+            --accent: #C81D4E;
+            --accent-hover: #A3143D;
+            --accent-soft: #FCE7EF;
+            --accent-contrast: #FFFFFF;
+            --border-subtle: rgba(200, 29, 78, 0.14);
+            --border-strong: rgba(200, 29, 78, 0.28);
+            --inverted-bg: #2A121B;
+            --inverted-text: #FFFDFD;
+            --shadow-card: 0 12px 32px -10px rgba(200, 29, 78, 0.09);
+            --shadow-float: 0 24px 54px -12px rgba(42, 18, 27, 0.18);
+            --grain-color: rgba(200, 29, 78, 0.03);
+        }
+
+        [data-theme="obsidian"] {
+            --bg-primary: #0D0D0F;
+            --bg-card: #17171B;
+            --bg-elevated: #222228;
+            --bg-glass: rgba(13, 13, 15, 0.82);
+            --text-primary: #F5F3EF;
+            --text-secondary: #B8B3A8;
+            --text-muted: #78746C;
+            --accent: #E2B878;
+            --accent-hover: #CFA059;
+            --accent-soft: rgba(226, 184, 120, 0.15);
+            --accent-contrast: #0D0D0F;
+            --border-subtle: rgba(245, 243, 239, 0.1);
+            --border-strong: rgba(226, 184, 120, 0.35);
+            --inverted-bg: #E2B878;
+            --inverted-text: #0D0D0F;
+            --shadow-card: 0 16px 36px -10px rgba(0, 0, 0, 0.55);
+            --shadow-float: 0 28px 60px -12px rgba(0, 0, 0, 0.78);
+            --grain-color: rgba(255, 255, 255, 0.025);
+        }
+
+        [data-theme="matcha"] {
+            --bg-primary: #F4F6F0;
+            --bg-card: #FAFBF8;
+            --bg-elevated: #E6ECE0;
+            --bg-glass: rgba(244, 246, 240, 0.86);
+            --text-primary: #18241C;
+            --text-secondary: #435749;
+            --text-muted: #738779;
+            --accent: #4A6B53;
+            --accent-hover: #37533F;
+            --accent-soft: #DCE6DD;
+            --accent-contrast: #FFFFFF;
+            --border-subtle: rgba(24, 36, 28, 0.11);
+            --border-strong: rgba(74, 107, 83, 0.32);
+            --inverted-bg: #18241C;
+            --inverted-text: #F4F6F0;
+            --shadow-card: 0 12px 32px -10px rgba(24, 36, 28, 0.08);
+            --shadow-float: 0 24px 54px -12px rgba(24, 36, 28, 0.16);
+            --grain-color: rgba(24, 36, 28, 0.03);
+        }
+
+        [data-theme="chrome"] {
+            --bg-primary: #F2F4F8;
+            --bg-card: #FFFFFF;
+            --bg-elevated: #E4E9F2;
+            --bg-glass: rgba(242, 244, 248, 0.84);
+            --text-primary: #0F172A;
+            --text-secondary: #334155;
+            --text-muted: #64748B;
+            --accent: #1D4ED8;
+            --accent-hover: #1E40AF;
+            --accent-soft: #DBEAFE;
+            --accent-contrast: #FFFFFF;
+            --border-subtle: rgba(15, 23, 42, 0.11);
+            --border-strong: rgba(29, 78, 216, 0.32);
+            --inverted-bg: #0F172A;
+            --inverted-text: #F8FAFC;
+            --shadow-card: 0 12px 32px -10px rgba(15, 23, 42, 0.08);
+            --shadow-float: 0 24px 54px -12px rgba(29, 78, 216, 0.16);
+            --grain-color: rgba(15, 23, 42, 0.03);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            background-image: radial-gradient(var(--grain-color) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        .editorial-title {
+            font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+            letter-spacing: 0.02em;
+        }
+
+        .mono-meta {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Theme Utility Classes */
+        .t-bg-primary { background-color: var(--bg-primary); }
+        .t-bg-card { background-color: var(--bg-card); transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .t-bg-elevated { background-color: var(--bg-elevated); transition: background-color 0.4s ease; }
+        .t-bg-glass { background-color: var(--bg-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); transition: background-color 0.4s ease, border-color 0.4s ease; }
+        .t-text-primary { color: var(--text-primary); }
+        .t-text-secondary { color: var(--text-secondary); }
+        .t-text-muted { color: var(--text-muted); }
+        .t-accent-bg { background-color: var(--accent); color: var(--accent-contrast); transition: background-color 0.3s ease, transform 0.2s ease; }
+        .t-accent-bg:hover { background-color: var(--accent-hover); }
+        .t-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+        .t-accent-text { color: var(--accent); }
+        .t-border { border-color: var(--border-subtle); }
+        .t-border-strong { border-color: var(--border-strong); }
+        .t-inverted { background-color: var(--inverted-bg); color: var(--inverted-text); }
+        .t-shadow { box-shadow: var(--shadow-card); }
+        .t-shadow-float { box-shadow: var(--shadow-float); }
+
+        /* =====================================================================
+           2. BUTTER-SMOOTH ROUND CUSTOM CURSOR (MIX-BLEND-MODE: DIFFERENCE)
+        ====================================================================== */
+        @media (pointer: fine) {
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button,
+            body.custom-cursor-active input,
+            body.custom-cursor-active select,
+            body.custom-cursor-active textarea,
+            body.custom-cursor-active [role="button"],
+            body.custom-cursor-active .cursor-hover {
+                cursor: none !important;
+            }
+        }
+
+        #butter-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background-color: #FFFFFF;
+            mix-blend-mode: difference;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+            transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, width, height;
+        }
+
+        #butter-cursor.cursor-expanded {
+            width: 54px;
+            height: 54px;
+        }
+
+        #butter-cursor.cursor-card-mode {
+            width: 72px;
+            height: 72px;
+        }
+
+        #butter-cursor-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #000000;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+            user-select: none;
+        }
+
+        #butter-cursor.cursor-card-mode #butter-cursor-label {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @media (pointer: coarse) {
+            #butter-cursor {
+                display: none !important;
+            }
+        }
+
+        /* =====================================================================
+           3. APPLE-STYLE SCROLL PROGRESS & REVEAL CHOREOGRAPHY
+        ====================================================================== */
+        #scroll-progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--accent);
+            z-index: 9999;
+            transition: background-color 0.4s ease;
+            will-change: width;
+        }
+
+        .apple-reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.975);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .apple-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .poster-card:hover .poster-img {
+            transform: scale(1.05);
+        }
+        .poster-img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .drawer-enter {
+            transform: translateX(100%);
+        }
+        .drawer-open {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="custom-cursor-active min-h-screen flex flex-col">
+
+    <!-- Apple-Style Top Hairline Scroll Progress Bar -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- Butter-Smooth Round Magnetic Cursor -->
+    <div id="butter-cursor" aria-hidden="true">
+        <span id="butter-cursor-label">OPEN</span>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         FLOATING GLASS HEADER WITH THEME STUDIO & GMAIL SYNC
+    ====================================================================== -->
+    <header class="sticky top-0 z-30 t-bg-glass border-b t-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="resetFilters()" data-magnetic>
+                <div class="w-10 h-10 rounded-2xl t-inverted flex items-center justify-center shadow-sm">
+                    <i data-lucide="film" class="w-5 h-5 t-accent-text"></i>
+                </div>
+                <div>
+                    <h1 class="editorial-title text-2xl sm:text-[26px] font-bold t-text-primary leading-none">
+                        CineArchive
+                    </h1>
+                    <p class="mono-meta text-[9px] sm:text-[10px] uppercase tracking-[0.22em] t-text-muted font-medium mt-1">
+                        Global Cinema Ledger
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tactile Theme Studio Switcher Pill Bar -->
+            <div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full t-bg-elevated border t-border" role="group" aria-label="Theme Switcher">
+                <span class="mono-meta text-[10px] uppercase tracking-wider t-text-muted px-2 font-semibold">Theme</span>
+                <button onclick="setTheme('espresso')" data-theme-btn="espresso" data-magnetic title="Warm Espresso" class="theme-dot w-6 h-6 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: linear-gradient(135deg, #FAF6F0 50%, #C85A32 50%);"></button>
+                <button onclick="setTheme('cherry')" data-theme-btn="cherry" data-magnetic title="Cherry & Rose Editorial" class="theme-dot w-6 h-6 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: linear-gradient(135deg, #FCE7EF 50%, #C81D4E 50%);"></button>
+                <button onclick="setTheme('obsidian')" data-theme-btn="obsidian" data-magnetic title="Midnight Obsidian" class="theme-dot w-6 h-6 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: linear-gradient(135deg, #0D0D0F 50%, #E2B878 50%);"></button>
+                <button onclick="setTheme('matcha')" data-theme-btn="matcha" data-magnetic title="Matcha & Alabaster" class="theme-dot w-6 h-6 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: linear-gradient(135deg, #F4F6F0 50%, #4A6B53 50%);"></button>
+                <button onclick="setTheme('chrome')" data-theme-btn="chrome" data-magnetic title="Cyber Y2K Chrome" class="theme-dot w-6 h-6 rounded-full flex items-center justify-center transition-transform hover:scale-110" style="background: linear-gradient(135deg, #F2F4F8 50%, #1D4ED8 50%);"></button>
+            </div>
+
+            <!-- Actions: Add Title + Mobile Theme Popover + Gmail Account -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <div class="relative lg:hidden">
+                    <button onclick="toggleMobileThemeMenu()" class="w-10 h-10 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary shadow-xs" title="Switch Theme">
+                        <i data-lucide="palette" class="w-4 h-4 t-accent-text"></i>
+                    </button>
+                    <div id="mobile-theme-menu" class="hidden absolute right-0 mt-2 w-52 rounded-2xl t-bg-card border t-border t-shadow-float p-2.5 z-50 space-y-1">
+                        <p class="mono-meta text-[10px] uppercase tracking-widest t-text-muted px-2 py-1">Aesthetic Themes</p>
+                        <button onclick="setTheme('espresso'); toggleMobileThemeMenu()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80">
+                            <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #FAF6F0 50%, #C85A32 50%);"></span>
+                            Warm Espresso
+                        </button>
+                        <button onclick="setTheme('cherry'); toggleMobileThemeMenu()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80">
+                            <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #FCE7EF 50%, #C81D4E 50%);"></span>
+                            Cherry & Rose
+                        </button>
+                        <button onclick="setTheme('obsidian'); toggleMobileThemeMenu()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80">
+                            <span class="w-4 h-4 rounded-full shrink-0 border border-white/20" style="background: linear-gradient(135deg, #0D0D0F 50%, #E2B878 50%);"></span>
+                            Midnight Obsidian
+                        </button>
+                        <button onclick="setTheme('matcha'); toggleMobileThemeMenu()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80">
+                            <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #F4F6F0 50%, #4A6B53 50%);"></span>
+                            Matcha & Alabaster
+                        </button>
+                        <button onclick="setTheme('chrome'); toggleMobileThemeMenu()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80">
+                            <span class="w-4 h-4 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #F2F4F8 50%, #1D4ED8 50%);"></span>
+                            Cyber Y2K Chrome
+                        </button>
+                    </div>
+                </div>
+
+                <button 
+                    onclick="openAddModal()"
+                    data-magnetic
+                    class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full t-accent-bg text-xs sm:text-sm font-semibold shadow-sm active:scale-[0.98]"
+                >
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Auto-Detect & Add</span>
+                </button>
+
+                <!-- Auth Profile / Gmail Sign-In Button -->
+                <div id="auth-area" class="relative">
+                    <button 
+                        id="gmail-login-btn"
+                        onclick="handleGoogleSignIn()"
+                        data-magnetic
+                        class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full t-bg-card border t-border t-text-primary text-xs sm:text-sm font-semibold transition shadow-xs"
+                        title="Sign in with Gmail to sync across all devices"
+                    >
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                            <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                            <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+                            <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Gmail Sync</span>
+                    </button>
+
+                    <!-- Logged In User Pill -->
+                    <div id="user-profile-pill" class="hidden flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full t-bg-card border t-border shadow-xs cursor-pointer" onclick="toggleUserDropdown()">
+                        <img id="user-avatar" src="" alt="Profile" class="w-7 h-7 rounded-full object-cover border t-border">
+                        <div class="hidden sm:block text-left">
+                            <p id="user-name" class="text-xs font-bold t-text-primary leading-tight max-w-[110px] truncate">Cinephile</p>
+                            <p id="sync-badge-text" class="mono-meta text-[10px] text-emerald-500 font-semibold leading-tight flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> Synced
+                            </p>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 t-text-muted"></i>
+                    </div>
+
+                    <!-- User Account Dropdown -->
+                    <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-64 rounded-2xl t-bg-card border t-border t-shadow-float p-3 z-50">
+                        <div class="pb-2.5 mb-2.5 border-b t-border">
+                            <p id="dropdown-user-name" class="text-sm font-bold t-text-primary truncate">User</p>
+                            <p id="dropdown-user-email" class="mono-meta text-[11px] t-text-muted truncate">user@gmail.com</p>
+                        </div>
+                        <button onclick="openGmailSyncModal()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold t-text-primary hover:opacity-80 flex items-center gap-2 transition">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-500"></i>
+                            Sync Code & Backup
+                        </button>
+                        <button onclick="clearArchiveConfirm()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 flex items-center gap-2 mt-1 transition">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            Clear All Titles
+                        </button>
+                        <button onclick="handleSignOut()" class="w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 flex items-center gap-2 mt-1 transition">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         APPLE-STYLE STICKY SCROLL-CHOREOGRAPHED CINEMA SHOWCASE STAGE
+    ====================================================================== -->
+    <section id="apple-scroll-stage" class="relative h-[155vh] sm:h-[170vh] w-full">
+        <div class="sticky top-20 h-[calc(100vh-5rem)] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center items-center overflow-hidden">
+            
+            <div id="hero-ambient-orb" class="absolute w-[340px] sm:w-[540px] h-[340px] sm:h-[540px] rounded-full blur-3xl opacity-35 pointer-events-none transition-colors duration-500" style="background: radial-gradient(circle, var(--accent) 0%, transparent 70%);"></div>
+
+            <div id="apple-hero-copy" class="relative z-10 text-center max-w-3xl mx-auto will-change-transform">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full t-accent-soft border t-border-strong mono-meta text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] mb-5">
+                    <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                    <span>Hindi • Telugu • Korean • English • Japanese • Tamil</span>
+                </div>
+
+                <h2 class="editorial-title text-4xl sm:text-6xl lg:text-[68px] font-bold t-text-primary leading-[1.06] tracking-tight">
+                    Every story you’ve lived, <br class="hidden sm:inline">
+                    <span class="italic font-normal t-accent-text">in every tongue.</span>
+                </h2>
+
+                <p class="text-sm sm:text-base t-text-secondary mt-4 max-w-xl mx-auto leading-relaxed">
+                    Your blank canvas for global cinema. Auto-detect any movie, series, or anime in milliseconds and sync your personal diary with Gmail.
+                </p>
+
+                <div id="sync-status-banner" class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full t-bg-card border t-border text-xs t-text-secondary shadow-xs">
+                    <span class="w-2 h-2 rounded-full t-accent-bg animate-pulse"></span>
+                    <span>Blank archive ready — <button onclick="openGmailSyncModal()" class="underline font-bold t-accent-text">Link Gmail</button> to sync across devices.</span>
+                </div>
+            </div>
+
+            <!-- 3D Floating Poster Fan Deck (only appears once user adds titles) -->
+            <div id="apple-poster-deck" class="hidden relative z-20 mt-8 sm:mt-10 w-full max-w-4xl h-48 sm:h-64 flex items-center justify-center pointer-events-none will-change-transform"></div>
+
+            <div id="apple-scroll-cue" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 t-text-muted">
+                <span class="mono-meta text-[10px] uppercase tracking-[0.24em]">Scroll to Your Shelf</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 animate-bounce t-accent-text"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN ARCHIVE WORKSPACE
+    ====================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-16 pt-4">
+
+        <!-- Bento Analytics & Search Row -->
+        <section class="mb-10 apple-reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <div class="lg:col-span-5 rounded-3xl t-bg-card border t-border p-6 t-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="mono-meta text-[10px] uppercase tracking-[0.2em] t-text-muted font-semibold">Instant Archive Filter</span>
+                            <button onclick="openAddModal()" class="mono-meta text-[11px] font-bold t-accent-text hover:underline">+ Auto-Detect New</button>
+                        </div>
+                        <div class="relative">
+                            <i data-lucide="search" class="w-4 h-4 t-text-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+                            <input 
+                                type="text" 
+                                id="library-search-input"
+                                placeholder="Search title, original script, genre, or notes..." 
+                                class="w-full pl-11 pr-4 py-3 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary placeholder:opacity-50 focus:outline-none focus:border-current transition"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t t-border flex items-center justify-between">
+                        <span class="text-xs t-text-secondary font-medium">Switch visual mood anytime:</span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="setTheme('espresso')" class="w-5 h-5 rounded-full border border-black/15 hover:scale-110 transition" style="background:#C85A32" title="Warm Espresso"></button>
+                            <button onclick="setTheme('cherry')" class="w-5 h-5 rounded-full border border-black/15 hover:scale-110 transition" style="background:#C81D4E" title="Cherry & Rose"></button>
+                            <button onclick="setTheme('obsidian')" class="w-5 h-5 rounded-full border border-white/25 hover:scale-110 transition" style="background:#E2B878" title="Midnight Obsidian"></button>
+                            <button onclick="setTheme('matcha')" class="w-5 h-5 rounded-full border border-black/15 hover:scale-110 transition" style="background:#4A6B53" title="Matcha & Alabaster"></button>
+                            <button onclick="setTheme('chrome')" class="w-5 h-5 rounded-full border border-black/15 hover:scale-110 transition" style="background:#1D4ED8" title="Cyber Y2K Chrome"></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="rounded-3xl t-inverted p-5 t-shadow flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="mono-meta text-[10px] uppercase tracking-[0.18em] opacity-75 font-semibold">Archive Size</span>
+                            <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                                <i data-lucide="layers" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div id="stat-total" class="editorial-title text-4xl sm:text-5xl font-bold leading-none">0</div>
+                            <p id="stat-watched-sub" class="text-xs opacity-75 mt-1.5">0 completed • 0 queued</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl t-bg-card border t-border p-5 t-shadow flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="mono-meta text-[10px] uppercase tracking-[0.18em] t-text-muted font-semibold">Screen Time</span>
+                            <div class="w-8 h-8 rounded-full t-accent-soft flex items-center justify-center">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <div class="flex items-baseline gap-1">
+                                <span id="stat-hours" class="editorial-title text-4xl sm:text-5xl font-bold t-text-primary leading-none">0</span>
+                                <span class="mono-meta text-xs font-bold t-text-muted">hrs</span>
+                            </div>
+                            <p class="text-xs t-text-muted mt-1.5">Cinema & episodes</p>
+                        </div>
+                    </div>
+
+                    <div class="col-span-2 sm:col-span-1 rounded-3xl t-bg-card border t-border p-5 t-shadow flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="mono-meta text-[10px] uppercase tracking-[0.18em] t-text-muted font-semibold">Tongues</span>
+                            <span id="stat-lang-count" class="mono-meta text-[10px] font-bold t-accent-soft px-2 py-0.5 rounded-full">0 Tongues</span>
+                        </div>
+                        <div id="language-breakdown-bars" class="flex flex-wrap gap-1.5 mt-1 max-h-20 overflow-y-auto no-scrollbar"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Controls Bar -->
+        <section class="mb-8 space-y-4 apple-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b t-border">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1" id="status-filters">
+                    <button data-status="All" data-magnetic class="status-pill active px-4 py-2 rounded-full text-xs font-bold transition t-inverted shadow-xs">All Titles</button>
+                    <button data-status="Watched" data-magnetic class="status-pill px-4 py-2 rounded-full text-xs font-semibold transition t-bg-card t-text-secondary border t-border">✓ Watched</button>
+                    <button data-status="Watching" data-magnetic class="status-pill px-4 py-2 rounded-full text-xs font-semibold transition t-bg-card t-text-secondary border t-border">▶ Watching</button>
+                    <button data-status="Watchlist" data-magnetic class="status-pill px-4 py-2 rounded-full text-xs font-semibold transition t-bg-card t-text-secondary border t-border">+ Watchlist</button>
+                    <button data-status="Favorites" data-magnetic class="status-pill px-4 py-2 rounded-full text-xs font-semibold transition t-bg-card t-text-secondary border t-border">♥ Favorites</button>
+                </div>
+
+                <div class="flex items-center t-bg-elevated p-1 rounded-full border t-border" id="format-filters">
+                    <button data-format="All" class="format-pill active px-3.5 py-1.5 rounded-full text-xs font-bold t-bg-card t-text-primary shadow-xs transition">All Formats</button>
+                    <button data-format="Movie" class="format-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-text-secondary transition">Movies</button>
+                    <button data-format="Series" class="format-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-text-secondary transition">Series</button>
+                    <button data-format="Show/Anime" class="format-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-text-secondary transition">Shows & Anime</button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="language-filters">
+                <span class="mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted mr-1 shrink-0">Language:</span>
+                <button data-lang="All" class="lang-pill active px-3.5 py-1.5 rounded-full text-xs font-bold t-accent-bg shadow-xs transition shrink-0">All Languages</button>
+                <button data-lang="English" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">English</button>
+                <button data-lang="Hindi" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">Hindi • हिन्दी</button>
+                <button data-lang="Telugu" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">Telugu • తెలుగు</button>
+                <button data-lang="Korean" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">Korean • 한국어</button>
+                <button data-lang="Japanese" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">Japanese • 日本語</button>
+                <button data-lang="Tamil" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">Tamil • தமிழ்</button>
+                <button data-lang="Other" class="lang-pill px-3.5 py-1.5 rounded-full text-xs font-semibold t-bg-card t-text-primary border t-border transition shrink-0">Global / Other</button>
+            </div>
+        </section>
+
+        <!-- Archive Poster Grid -->
+        <section>
+            <div id="archive-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5 sm:gap-6"></div>
+
+            <!-- Empty State (Default at Launch) -->
+            <div id="empty-state" class="py-16 text-center rounded-3xl t-bg-card border border-dashed t-border p-8">
+                <div class="w-14 h-14 rounded-2xl t-accent-soft flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="film" class="w-7 h-7"></i>
+                </div>
+                <h3 id="empty-title" class="editorial-title text-2xl font-bold t-text-primary">Your archive is completely blank</h3>
+                <p id="empty-desc" class="text-sm t-text-muted max-w-md mx-auto mt-1.5">
+                    No preloaded shows here. Click Auto-Detect & Add to search any movie, series, or anime in milliseconds.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="openAddModal()" class="px-5 py-2.5 rounded-full t-accent-bg text-xs font-bold transition">
+                        + Auto-Detect & Add Title
+                    </button>
+                    <button onclick="openGmailSyncModal()" class="px-4 py-2.5 rounded-full border t-border t-bg-elevated text-xs font-bold t-text-primary transition">
+                        Sync Existing Gmail Archive
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         UNIVERSAL AUTO-DETECT & ADD MODAL (INSTANT + PROGRESSIVE STREAMING)
+    ====================================================================== -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="t-bg-card border t-border rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col t-shadow-float overflow-hidden">
+            <div class="px-6 py-5 border-b t-border flex items-center justify-between t-bg-elevated">
+                <div>
+                    <span class="mono-meta text-[10px] font-bold uppercase tracking-[0.2em] t-accent-text">Turbo Metadata Engine</span>
+                    <h3 class="editorial-title text-2xl font-bold t-text-primary">Auto-Detect Movie, Series, or Show</h3>
+                </div>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-6 pb-4 border-b t-border t-bg-card">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="relative flex-1">
+                        <i data-lucide="zap" class="w-4 h-4 t-accent-text absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="universal-search-input"
+                            placeholder="Type any title — instant results stream as you type..."
+                            class="w-full pl-11 pr-4 py-3 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary placeholder:opacity-55 focus:outline-none focus:border-current"
+                        >
+                    </div>
+                    <button 
+                        onclick="triggerUniversalSearch()"
+                        id="search-detect-btn"
+                        class="px-5 py-3 rounded-2xl t-inverted text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-2 shrink-0"
+                    >
+                        <i data-lucide="radar" class="w-4 h-4 t-accent-text"></i>
+                        <span>Detect</span>
+                    </button>
+                </div>
+                <div id="search-speed-indicator" class="mono-meta text-[10px] t-text-muted mt-2 h-4"></div>
+            </div>
+
+            <div id="search-results-container" class="flex-1 overflow-y-auto p-6 space-y-3 t-bg-primary">
+                <div class="text-center py-10 t-text-muted">
+                    <i data-lucide="zap" class="w-10 h-10 mx-auto opacity-60 mb-2 stroke-[1.5]"></i>
+                    <p class="text-sm font-medium t-text-primary">Instant multi-source search across Movies, TV & Anime</p>
+                    <p class="text-xs t-text-muted mt-1">Auto-cancels slow requests in 2.5s and renders matches progressively.</p>
+                </div>
+            </div>
+
+            <div class="px-6 py-3.5 t-bg-elevated border-t t-border flex items-center justify-between text-xs">
+                <span class="t-text-muted">Regional or custom title?</span>
+                <button onclick="showManualEntryForm()" class="font-bold t-accent-text hover:underline">
+                    + Add Custom Entry Manually
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         GMAIL CLOUD SYNC & BACKUP CODE MODAL (SANDBOX-PROOF)
+    ====================================================================== -->
+    <div id="gmail-sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="t-bg-card border t-border rounded-3xl max-w-md w-full t-shadow-float overflow-hidden">
+            <div class="px-6 py-5 border-b t-border flex items-center justify-between t-bg-elevated">
+                <div>
+                    <span class="mono-meta text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Cross-Device Ledger
+                    </span>
+                    <h3 class="editorial-title text-2xl font-bold t-text-primary mt-0.5">Gmail Cloud Sync</h3>
+                </div>
+                <button onclick="closeGmailSyncModal()" class="w-9 h-9 rounded-full t-bg-card border t-border flex items-center justify-center t-text-primary transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+                <div class="space-y-3">
+                    <p class="text-xs t-text-secondary leading-relaxed">
+                        Link your <strong>Gmail address</strong> to sync your watchlist across devices—even inside restricted browser previews.
+                    </p>
+                    <form onsubmit="handleDirectGmailLink(event)" class="space-y-2.5">
+                        <div class="relative">
+                            <i data-lucide="mail" class="w-4 h-4 t-text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input 
+                                type="email" 
+                                id="gmail-address-input" 
+                                required 
+                                placeholder="yourname@gmail.com"
+                                class="w-full pl-10 pr-4 py-3 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary placeholder:opacity-55 focus:outline-none focus:border-current"
+                            >
+                        </div>
+                        <button type="submit" id="direct-gmail-btn" class="w-full py-3 rounded-2xl t-accent-bg text-xs font-bold uppercase tracking-wider shadow-xs flex items-center justify-center gap-2 transition">
+                            <i data-lucide="cloud-check" class="w-4 h-4"></i>
+                            <span>Link Gmail & Sync Now</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="relative flex items-center justify-center">
+                    <div class="border-t t-border w-full"></div>
+                    <span class="px-3 t-bg-card mono-meta text-[10px] uppercase tracking-widest t-text-muted">Or OAuth</span>
+                    <div class="border-t t-border w-full"></div>
+                </div>
+
+                <button 
+                    type="button"
+                    onclick="triggerGoogleOAuthPopup()"
+                    class="w-full py-2.5 px-4 rounded-2xl t-bg-elevated border t-border t-text-primary text-xs font-bold flex items-center justify-center gap-2.5 hover:opacity-90 transition"
+                >
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+                        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/>
+                        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                    </svg>
+                    <span>Continue with Google Popup</span>
+                </button>
+
+                <div class="pt-4 border-t t-border space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted">Portable Sync Code & Backup</span>
+                        <span class="mono-meta text-[10px] t-accent-text font-semibold">Instant Export</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="copySyncCode()" class="py-2.5 px-3 rounded-xl t-bg-elevated border t-border text-xs font-semibold t-text-primary flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 t-accent-text"></i>
+                            <span>Copy Sync Code</span>
+                        </button>
+                        <button type="button" onclick="downloadJsonBackup()" class="py-2.5 px-3 rounded-xl t-bg-elevated border t-border text-xs font-semibold t-text-primary flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                            <i data-lucide="download" class="w-3.5 h-3.5 t-accent-text"></i>
+                            <span>Export JSON</span>
+                        </button>
+                    </div>
+                    <div class="flex gap-2 pt-1">
+                        <input 
+                            type="text" 
+                            id="import-sync-code-input" 
+                            placeholder="Paste Sync Code or JSON here..." 
+                            class="flex-1 px-3 py-2 rounded-xl t-bg-elevated border t-border text-xs t-text-primary placeholder:opacity-55 focus:outline-none"
+                        >
+                        <button type="button" onclick="importSyncCode()" class="px-3.5 py-2 rounded-xl t-inverted text-xs font-bold shrink-0">
+                            Restore
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         INTERACTIVE DETAIL & JOURNAL DRAWER
+    ====================================================================== -->
+    <div id="detail-drawer-backdrop" class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-xs transition-opacity" onclick="closeDetailDrawer()"></div>
+    <aside id="detail-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-lg t-bg-card border-l t-border t-shadow-float flex flex-col drawer-enter transition-transform duration-300 ease-out">
+        <div id="drawer-content" class="flex-1 overflow-y-auto"></div>
+    </aside>
+
+    <!-- =====================================================================
+         APP LOGIC: ZERO-PRELOAD, TURBO SEARCH, BUTTER CURSOR & GMAIL SYNC
+    ====================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { 
+            getAuth, 
+            signInAnonymously, 
+            signInWithCustomToken, 
+            GoogleAuthProvider, 
+            signInWithPopup, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc,
+            deleteDoc, 
+            onSnapshot, 
+            collection 
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // -----------------------------------------------------------------
+        // 1. BUTTER-SMOOTH ROUND MAGNETIC CURSOR
+        // -----------------------------------------------------------------
+        function initButterCursor() {
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+            const cursor = document.getElementById('butter-cursor');
+            const label = document.getElementById('butter-cursor-label');
+            if (!cursor) return;
+
+            let mouseX = -100, mouseY = -100, currentX = -100, currentY = -100;
+            const ease = 0.18;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursor.style.opacity = '1';
+
+                const target = e.target;
+                if (target.closest('.poster-card')) {
+                    cursor.classList.add('cursor-card-mode');
+                    cursor.classList.remove('cursor-expanded');
+                    label.textContent = 'OPEN';
+                } else if (target.closest('button, a, input, select, textarea, [data-magnetic], [role="button"]')) {
+                    cursor.classList.add('cursor-expanded');
+                    cursor.classList.remove('cursor-card-mode');
+                } else {
+                    cursor.classList.remove('cursor-expanded', 'cursor-card-mode');
+                }
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
+
+            (function animateCursor() {
+                currentX += (mouseX - currentX) * ease;
+                currentY += (mouseY - currentY) * ease;
+                cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+                requestAnimationFrame(animateCursor);
+            })();
+        }
+
+        // -----------------------------------------------------------------
+        // 2. APPLE-STYLE SCROLL CHOREOGRAPHY
+        // -----------------------------------------------------------------
+        let revealObserver = null;
+
+        function initAppleScrollEngine() {
+            const progressBar = document.getElementById('scroll-progress-bar');
+            const stage = document.getElementById('apple-scroll-stage');
+            const heroCopy = document.getElementById('apple-hero-copy');
+            const posterDeck = document.getElementById('apple-poster-deck');
+            const scrollCue = document.getElementById('apple-scroll-cue');
+
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+            document.querySelectorAll('.apple-reveal').forEach(el => revealObserver.observe(el));
+
+            let ticking = false;
+            function updateScrollChoreography() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (progressBar) {
+                    progressBar.style.width = `${docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) * 100 : 0}%`;
+                }
+
+                if (stage && heroCopy && posterDeck) {
+                    const rect = stage.getBoundingClientRect();
+                    const scrollable = stage.offsetHeight - window.innerHeight;
+                    const p = scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+
+                    heroCopy.style.transform = `translate3d(0, ${-p * 42}px, 0) scale(${1 - p * 0.08})`;
+                    heroCopy.style.opacity = Math.max(0.15, 1 - p * 1.15);
+
+                    if (scrollCue) scrollCue.style.opacity = Math.max(0, 1 - p * 5);
+
+                    const cards = posterDeck.querySelectorAll('.deck-card');
+                    cards.forEach((card, index) => {
+                        const offsetIndex = index - 2;
+                        const spreadX = offsetIndex * (52 + p * 115);
+                        const arcY = Math.abs(offsetIndex) * (10 - p * 6) - p * 28;
+                        const rotateDeg = offsetIndex * (5 + p * 7);
+                        const scale = (1 - Math.abs(offsetIndex) * 0.05) + p * 0.08;
+                        card.style.transform = `translate3d(${spreadX}px, ${arcY}px, 0) rotate(${rotateDeg}deg) scale(${scale})`;
+                    });
+                }
+                ticking = false;
+            }
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    requestAnimationFrame(updateScrollChoreography);
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            updateScrollChoreography();
+        }
+
+        function renderHeroPosterDeck(items) {
+            const deck = document.getElementById('apple-poster-deck');
+            if (!deck) return;
+            const featured = items.slice(0, 5);
+            if (featured.length === 0) {
+                deck.classList.add('hidden');
+                deck.innerHTML = '';
+                return;
+            }
+            deck.classList.remove('hidden');
+            deck.innerHTML = featured.map((item, idx) => `
+                <div class="deck-card absolute w-28 sm:w-36 aspect-[2/3] rounded-2xl overflow-hidden border t-border t-shadow-float t-bg-card transition-shadow duration-300 will-change-transform" style="z-index: ${10 - Math.abs(idx - 2)};">
+                    ${item.poster 
+                        ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">`
+                        : ''
+                    }
+                    <div style="${item.poster ? 'display:none;' : 'display:flex;'}" class="w-full h-full t-inverted p-3 flex-col items-center justify-center text-center">
+                        <span class="mono-meta text-[8px] uppercase tracking-widest opacity-70 mb-1">${escapeHtml(item.language)}</span>
+                        <span class="editorial-title text-sm font-bold leading-tight">${escapeHtml(item.title)}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // -----------------------------------------------------------------
+        // 3. LIVE THEME STUDIO
+        // -----------------------------------------------------------------
+        const THEME_NAMES = {
+            espresso: 'Warm Espresso',
+            cherry: 'Cherry & Rose Editorial',
+            obsidian: 'Midnight Obsidian',
+            matcha: 'Matcha & Alabaster',
+            chrome: 'Cyber Y2K Chrome'
+        };
+
+        window.setTheme = async function (themeKey, silent = false) {
+            if (!THEME_NAMES[themeKey]) themeKey = 'espresso';
+            document.documentElement.setAttribute('data-theme', themeKey);
+            try { localStorage.setItem('cinearchive_theme', themeKey); } catch (e) {}
+
+            document.querySelectorAll('.theme-dot').forEach(dot => {
+                if (dot.dataset.themeBtn === themeKey) {
+                    dot.style.outline = '2px solid var(--accent)';
+                    dot.style.outlineOffset = '2px';
+                    dot.style.transform = 'scale(1.14)';
+                } else {
+                    dot.style.outline = 'none';
+                    dot.style.transform = 'scale(1)';
+                }
+            });
+
+            if (!silent) showToast(`Theme switched to ${THEME_NAMES[themeKey]}`, 'info');
+
+            if (db && currentUser && (!currentUser.isAnonymous || linkedGmailAddress)) {
+                try {
+                    const prefRef = doc(db, ...getUserCollectionBase(), 'preferences', 'ui');
+                    await setDoc(prefRef, { theme: themeKey, updatedAt: Date.now() }, { merge: true });
+                } catch (err) {}
+            }
+        };
+
+        window.toggleMobileThemeMenu = function () {
+            document.getElementById('mobile-theme-menu').classList.toggle('hidden');
+        };
+
+        function loadSavedTheme() {
+            let saved = 'espresso';
+            try { saved = localStorage.getItem('cinearchive_theme') || 'espresso'; } catch (e) {}
+            setTheme(saved, true);
+        }
+
+        // -----------------------------------------------------------------
+        // 4. FIREBASE + SANDBOX-PROOF GMAIL SYNC (ZERO PRELOADED SHOWS)
+        // -----------------------------------------------------------------
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'cinearchive-global';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        const LOCAL_STORAGE_ITEMS_KEY = 'cinearchive_items_v3';
+        const LOCAL_STORAGE_EMAIL_KEY = 'cinearchive_linked_gmail';
+
+        let app = null, auth = null, db = null, currentUser = null;
+        let unsubscribeSnapshot = null;
+        let linkedGmailAddress = null;
+
+        let state = {
+            items: loadLocalItems(),
+            isCloudSynced: false,
+            filters: { status: 'All', format: 'All', language: 'All', search: '' },
+            selectedItemId: null
+        };
+
+        function loadLocalItems() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_ITEMS_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) { return []; }
+        }
+
+        function saveLocalItems(items) {
+            try { localStorage.setItem(LOCAL_STORAGE_ITEMS_KEY, JSON.stringify(items)); } catch (e) {}
+        }
+
+        function normalizeEmailKey(email) {
+            return String(email || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_');
+        }
+
+        function getUserCollectionBase() {
+            if (linkedGmailAddress) {
+                return ['artifacts', appId, 'public', 'data', 'users_by_email_' + normalizeEmailKey(linkedGmailAddress)];
+            }
+            return ['artifacts', appId, 'users', currentUser.uid];
+        }
+
+        async function initFirebase() {
+            try {
+                const savedEmail = localStorage.getItem(LOCAL_STORAGE_EMAIL_KEY);
+                if (savedEmail) linkedGmailAddress = savedEmail.toLowerCase();
+            } catch (e) {}
+
+            updateAuthUI(null);
+            renderAll();
+
+            if (!firebaseConfig) return;
+
+            try {
+                app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else if (!auth.currentUser) {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, async (user) => {
+                    currentUser = user;
+                    if (!user) {
+                        try { await signInAnonymously(auth); } catch (e) {}
+                        return;
+                    }
+                    if (!user.isAnonymous && user.email) {
+                        linkedGmailAddress = user.email.toLowerCase();
+                        try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, linkedGmailAddress); } catch (e) {}
+                    }
+                    updateAuthUI(user);
+                    subscribeToUserArchive(user);
+
+                    if (!user.isAnonymous || linkedGmailAddress) {
+                        try {
+                            const prefSnap = await getDoc(doc(db, ...getUserCollectionBase(), 'preferences', 'ui'));
+                            if (prefSnap.exists() && prefSnap.data().theme) {
+                                setTheme(prefSnap.data().theme, true);
+                            }
+                        } catch (e) {}
+                    }
+                });
+            } catch (err) {
+                console.warn("Firebase init fallback:", err);
+                setSyncBadge("Local Safe", false);
+            }
+        }
+
+        function setSyncBadge(label, isLive) {
+            const el = document.getElementById('sync-badge-text');
+            if (!el) return;
+            el.className = `mono-meta text-[10px] font-semibold leading-tight flex items-center gap-1 ${isLive ? 'text-emerald-500' : 't-accent-text'}`;
+            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${isLive ? 'bg-emerald-500' : 't-accent-bg'} inline-block"></span> ${escapeHtml(label)}`;
+        }
+
+        function subscribeToUserArchive(user) {
+            if (!db || !user) return;
+            if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+            const archiveCol = collection(db, ...getUserCollectionBase(), 'watchlist');
+            unsubscribeSnapshot = onSnapshot(
+                archiveCol,
+                (snapshot) => {
+                    const cloudItems = [];
+                    snapshot.forEach((docSnap) => cloudItems.push({ id: docSnap.id, ...docSnap.data() }));
+                    cloudItems.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+                    const isLinked = !user.isAnonymous || Boolean(linkedGmailAddress);
+
+                    if (cloudItems.length === 0 && isLinked && state.items.length > 0) {
+                        // Push existing local items up to this Gmail account once
+                        syncLocalItemsToCloud(state.items);
+                    } else if (cloudItems.length > 0) {
+                        state.items = cloudItems;
+                        saveLocalItems(cloudItems);
+                    } else if (!isLinked) {
+                        state.items = loadLocalItems();
+                    }
+
+                    state.isCloudSynced = true;
+                    setSyncBadge(linkedGmailAddress ? "Cloud Synced" : "Live", true);
+                    renderAll();
+
+                    if (state.selectedItemId) {
+                        const updated = state.items.find(i => i.id === state.selectedItemId);
+                        if (updated) renderDrawerContent(updated);
+                    }
+                },
+                (err) => {
+                    console.warn("Firestore listener fallback:", err);
+                    state.isCloudSynced = false;
+                    setSyncBadge("Local Cached", false);
+                }
+            );
+        }
+
+        async function syncLocalItemsToCloud(items) {
+            if (!db || !currentUser) return;
+            const base = getUserCollectionBase();
+            await Promise.allSettled(
+                items.map(item => setDoc(doc(db, ...base, 'watchlist', item.id), { ...item, updatedAt: item.updatedAt || Date.now() }, { merge: true }))
+            );
+        }
+
+        window.openGmailSyncModal = function () {
+            document.getElementById('user-dropdown').classList.add('hidden');
+            const modal = document.getElementById('gmail-sync-modal');
+            const input = document.getElementById('gmail-address-input');
+            if (linkedGmailAddress && input) input.value = linkedGmailAddress;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => { if (input) input.focus(); }, 60);
+        };
+
+        window.closeGmailSyncModal = function () {
+            const modal = document.getElementById('gmail-sync-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleGoogleSignIn = function () { openGmailSyncModal(); };
+
+        window.handleDirectGmailLink = async function (e) {
+            e.preventDefault();
+            const input = document.getElementById('gmail-address-input');
+            const email = (input.value || '').trim().toLowerCase();
+            if (!email || !email.includes('@')) {
+                showToast("Enter a valid Gmail address.", "warning");
+                return;
+            }
+
+            const btn = document.getElementById('direct-gmail-btn');
+            btn.disabled = true;
+            btn.innerHTML = `<span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span><span>Syncing...</span>`;
+
+            try {
+                linkedGmailAddress = email;
+                try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, email); } catch (err) {}
+
+                if (auth && !currentUser) {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                updateAuthUI(currentUser);
+                if (db && currentUser) {
+                    subscribeToUserArchive(currentUser);
+                    if (state.items.length > 0) await syncLocalItemsToCloud(state.items);
+                } else {
+                    saveLocalItems(state.items);
+                }
+
+                closeGmailSyncModal();
+                showToast(`Synced with ${email}`, "success");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="cloud-check" class="w-4 h-4"></i><span>Link Gmail & Sync Now</span>`;
+                lucide.createIcons();
+            }
+        };
+
+        window.triggerGoogleOAuthPopup = async function () {
+            if (!auth) {
+                document.getElementById('gmail-address-input')?.focus();
+                showToast("Enter your Gmail above for instant sync!", "info");
+                return;
+            }
+            try {
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: 'select_account' });
+                const result = await signInWithPopup(auth, provider);
+                if (result.user?.email) {
+                    linkedGmailAddress = result.user.email.toLowerCase();
+                    try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, linkedGmailAddress); } catch (e) {}
+                }
+                closeGmailSyncModal();
+                showToast(`Signed in as ${result.user.email || 'Cinephile'}!`, "success");
+            } catch (error) {
+                document.getElementById('gmail-address-input')?.focus();
+                showToast("Popup blocked by preview sandbox — link your Gmail directly above!", "info");
+            }
+        };
+
+        window.copySyncCode = function () {
+            try {
+                const payload = JSON.stringify({ v: 1, email: linkedGmailAddress || '', items: state.items });
+                const encoded = 'CINE-' + btoa(unescape(encodeURIComponent(payload)));
+                const temp = document.createElement('textarea');
+                temp.value = encoded;
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast("Sync Code copied!", "success");
+            } catch (err) {
+                showToast("Could not copy Sync Code.", "warning");
+            }
+        };
+
+        window.downloadJsonBackup = function () {
+            try {
+                const blob = new Blob([JSON.stringify(state.items, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `CineArchive-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast("JSON Backup downloaded!", "success");
+            } catch (err) {
+                showToast("Backup failed.", "warning");
+            }
+        };
+
+        window.importSyncCode = async function () {
+            const raw = (document.getElementById('import-sync-code-input').value || '').trim();
+            if (!raw) return;
+            try {
+                let parsedItems = [];
+                if (raw.startsWith('CINE-')) {
+                    const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(5)))));
+                    parsedItems = Array.isArray(obj.items) ? obj.items : [];
+                    if (obj.email && !linkedGmailAddress) {
+                        linkedGmailAddress = obj.email.toLowerCase();
+                        try { localStorage.setItem(LOCAL_STORAGE_EMAIL_KEY, linkedGmailAddress); } catch (e) {}
+                        updateAuthUI(currentUser);
+                    }
+                } else {
+                    const obj = JSON.parse(raw);
+                    parsedItems = Array.isArray(obj) ? obj : (Array.isArray(obj.items) ? obj.items : []);
+                }
+
+                state.items = parsedItems;
+                saveLocalItems(parsedItems);
+                renderAll();
+                if (db && currentUser) await syncLocalItemsToCloud(parsedItems);
+
+                document.getElementById('import-sync-code-input').value = '';
+                closeGmailSyncModal();
+                showToast(`Restored ${parsedItems.length} titles!`, "success");
+            } catch (err) {
+                showToast("Invalid Sync Code or JSON.", "warning");
+            }
+        };
+
+        window.handleSignOut = async function () {
+            linkedGmailAddress = null;
+            try { localStorage.removeItem(LOCAL_STORAGE_EMAIL_KEY); } catch (e) {}
+            document.getElementById('user-dropdown').classList.add('hidden');
+            if (auth) {
+                try { await signOut(auth); await signInAnonymously(auth); } catch (err) {}
+            }
+            updateAuthUI(currentUser);
+            showToast("Signed out of Gmail sync", "info");
+        };
+
+        window.clearArchiveConfirm = async function () {
+            document.getElementById('user-dropdown').classList.add('hidden');
+            const ids = state.items.map(i => i.id);
+            state.items = [];
+            saveLocalItems([]);
+            renderAll();
+            if (db && currentUser) {
+                const base = getUserCollectionBase();
+                await Promise.allSettled(ids.map(id => deleteDoc(doc(db, ...base, 'watchlist', id))));
+            }
+            showToast("Archive cleared to blank", "info");
+        };
+
+        function updateAuthUI(user) {
+            const loginBtn = document.getElementById('gmail-login-btn');
+            const profilePill = document.getElementById('user-profile-pill');
+            const syncBanner = document.getElementById('sync-status-banner');
+            const activeEmail = (user && !user.isAnonymous && user.email) ? user.email.toLowerCase() : linkedGmailAddress;
+
+            if (activeEmail) {
+                loginBtn.classList.add('hidden');
+                profilePill.classList.remove('hidden');
+                const name = (user && !user.isAnonymous && user.displayName) ? user.displayName : activeEmail.split('@')[0];
+                const avatar = (user && !user.isAnonymous && user.photoURL)
+                    ? user.photoURL
+                    : `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=10B981&color=fff`;
+
+                document.getElementById('user-name').textContent = name;
+                document.getElementById('user-avatar').src = avatar;
+                document.getElementById('dropdown-user-name').textContent = name;
+                document.getElementById('dropdown-user-email').textContent = activeEmail;
+
+                syncBanner.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>Synced to <strong>${escapeHtml(activeEmail)}</strong> — accessible anytime across devices.</span>
+                `;
+            } else {
+                loginBtn.classList.remove('hidden');
+                profilePill.classList.add('hidden');
+                syncBanner.innerHTML = `
+                    <span class="w-2 h-2 rounded-full t-accent-bg animate-pulse"></span>
+                    <span>Blank archive ready — <button onclick="openGmailSyncModal()" class="underline font-bold t-accent-text">Link Gmail</button> to sync across devices.</span>
+                `;
+            }
+        }
+
+        window.toggleUserDropdown = function () {
+            document.getElementById('user-dropdown').classList.toggle('hidden');
+        };
+
+        async function persistItem(item) {
+            const payload = { ...item, updatedAt: Date.now() };
+            const idx = state.items.findIndex(i => i.id === payload.id);
+            if (idx >= 0) state.items[idx] = payload;
+            else state.items.unshift(payload);
+            saveLocalItems(state.items);
+            renderAll();
+
+            if (db && currentUser) {
+                try {
+                    await setDoc(doc(db, ...getUserCollectionBase(), 'watchlist', payload.id), payload, { merge: true });
+                } catch (err) {
+                    console.warn("Cloud write queued locally:", err);
+                }
+            }
+        }
+
+        async function removeItem(id) {
+            state.items = state.items.filter(i => i.id !== id);
+            saveLocalItems(state.items);
+            renderAll();
+
+            if (db && currentUser) {
+                try {
+                    await deleteDoc(doc(db, ...getUserCollectionBase(), 'watchlist', id));
+                } catch (err) {}
+            }
+        }
+
+        // -----------------------------------------------------------------
+        // 5. TURBO MULTI-LANGUAGE AUTO-DETECT (DEBOUNCED + ABORT + STREAMING)
+        // -----------------------------------------------------------------
+        let detectedCandidates = [];
+        let activeSearchController = null;
+        let searchDebounceTimer = null;
+        const searchCache = new Map();
+
+        window.openAddModal = function () {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+            setTimeout(() => document.getElementById('universal-search-input').focus(), 50);
+        };
+
+        window.closeAddModal = function () {
+            if (activeSearchController) activeSearchController.abort();
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        const universalInput = document.getElementById('universal-search-input');
+        universalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                clearTimeout(searchDebounceTimer);
+                triggerUniversalSearch();
+            }
+        });
+
+        universalInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim();
+            clearTimeout(searchDebounceTimer);
+            if (q.length < 2) {
+                document.getElementById('search-speed-indicator').textContent = '';
+                return;
+            }
+            searchDebounceTimer = setTimeout(() => triggerUniversalSearch(), 220);
+        });
+
+        async function fetchWithTimeout(url, signal, timeoutMs = 2500) {
+            const timer = setTimeout(() => signal.abort && signal.abort(), timeoutMs);
+            try {
+                const res = await fetch(url, { signal });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json();
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        window.triggerUniversalSearch = async function () {
+            const query = universalInput.value.trim();
+            if (!query) return;
+
+            if (activeSearchController) activeSearchController.abort();
+            const controller = new AbortController();
+            activeSearchController = controller;
+
+            const cacheKey = query.toLowerCase();
+            const speedEl = document.getElementById('search-speed-indicator');
+            const container = document.getElementById('search-results-container');
+            const btn = document.getElementById('search-detect-btn');
+            const t0 = performance.now();
+
+            // 1. Instant local archive match first (0ms)
+            const localMatches = state.items
+                .filter(i => `${i.title} ${i.originalTitle || ''} ${i.language}`.toLowerCase().includes(cacheKey))
+                .map(i => ({
+                    tempId: 'local-' + i.id,
+                    title: i.title,
+                    originalTitle: i.originalTitle || i.title,
+                    year: i.year || '2024',
+                    language: i.language || 'English',
+                    format: i.format || 'Movie',
+                    genre: i.genre || 'Archive',
+                    totalEpisodes: i.totalEpisodes || 1,
+                    runtimeMins: i.runtimeMins || 120,
+                    poster: i.poster || '',
+                    synopsis: i.synopsis || ''
+                }));
+
+            // 2. Instant cache hit
+            if (searchCache.has(cacheKey)) {
+                detectedCandidates = searchCache.get(cacheKey);
+                renderSearchResults(detectedCandidates, query);
+                speedEl.textContent = `Cached hit in ${Math.round(performance.now() - t0)}ms`;
+                return;
+            }
+
+            let merged = [...localMatches];
+            const seenKeys = new Set(merged.map(r => `${r.format}-${r.title.toLowerCase()}`));
+
+            detectedCandidates = merged;
+            renderSearchResults(merged, query);
+            speedEl.textContent = 'Streaming global APIs (2.5s max)...';
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span><span>Fast...</span>`;
+
+            const addUnique = (arr) => {
+                for (const item of arr) {
+                    const key = `${item.format}-${item.title.toLowerCase()}`;
+                    if (!seenKeys.has(key)) {
+                        seenKeys.add(key);
+                        merged.push(item);
+                    }
+                }
+                if (controller.signal.aborted) return;
+                detectedCandidates = merged;
+                renderSearchResults(merged, query);
+                speedEl.textContent = `${merged.length} matches • ${Math.round(performance.now() - t0)}ms`;
+            };
+
+            const enc = encodeURIComponent(query);
+            const sources = [
+                fetchWithTimeout(`https://api.tvmaze.com/search/shows?q=${enc}`, controller.signal, 2500)
+                    .then(data => Array.isArray(data) ? data.slice(0, 6).map(entry => {
+                        const s = entry.show;
+                        const cleanSummary = (s.summary || '').replace(/<[^>]*>?/gm, '');
+                        return {
+                            tempId: 'tvm-' + s.id,
+                            title: s.name,
+                            originalTitle: s.name,
+                            year: (s.premiered || '').slice(0, 4) || '2023',
+                            language: normalizeLanguage(s.language || detectLanguageFromMetadata(s.name, cleanSummary, '', false)),
+                            format: (s.type === 'Animation' && s.language === 'Japanese') ? 'Show/Anime' : 'Series',
+                            genre: (s.genres || []).slice(0, 2).join(' • ') || 'Series',
+                            totalEpisodes: s.weight ? Math.max(8, Math.round(s.weight / 6)) : 12,
+                            runtimeMins: s.averageRuntime || s.runtime || 45,
+                            poster: s.image?.medium || s.image?.original || '',
+                            synopsis: cleanSummary || 'Detected via TVMaze.'
+                        };
+                    }) : []),
+
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=in&media=movie&limit=5`, controller.signal, 2500)
+                    .then(data => (data?.results || []).map(m => ({
+                        tempId: 'itin-' + m.trackId,
+                        title: m.trackName,
+                        originalTitle: m.trackName,
+                        year: (m.releaseDate || '').slice(0, 4) || '2024',
+                        language: detectLanguageFromMetadata(m.trackName, m.longDescription || '', m.primaryGenreName || '', true),
+                        format: 'Movie',
+                        genre: m.primaryGenreName || 'Cinema',
+                        totalEpisodes: 1,
+                        runtimeMins: m.trackTimeMillis ? Math.round(m.trackTimeMillis / 60000) : 140,
+                        poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '400x400bb') : '',
+                        synopsis: m.longDescription || m.shortDescription || 'Detected via iTunes India.'
+                    }))),
+
+                fetchWithTimeout(`https://itunes.apple.com/search?term=${enc}&country=us&media=movie&limit=5`, controller.signal, 2500)
+                    .then(data => (data?.results || []).map(m => ({
+                        tempId: 'itus-' + m.trackId,
+                        title: m.trackName,
+                        originalTitle: m.trackName,
+                        year: (m.releaseDate || '').slice(0, 4) || '2024',
+                        language: detectLanguageFromMetadata(m.trackName, m.longDescription || '', m.primaryGenreName || '', false),
+                        format: 'Movie',
+                        genre: m.primaryGenreName || 'Feature Film',
+                        totalEpisodes: 1,
+                        runtimeMins: m.trackTimeMillis ? Math.round(m.trackTimeMillis / 60000) : 125,
+                        poster: m.artworkUrl100 ? m.artworkUrl100.replace('100x100bb', '400x400bb') : '',
+                        synopsis: m.longDescription || m.shortDescription || 'Detected via iTunes US.'
+                    }))),
+
+                fetchWithTimeout(`https://api.jikan.moe/v4/anime?q=${enc}&limit=4`, controller.signal, 2500)
+                    .then(data => (data?.data || []).map(a => ({
+                        tempId: 'mal-' + a.mal_id,
+                        title: a.title_english || a.title,
+                        originalTitle: a.title_japanese || a.title,
+                        year: a.year ? String(a.year) : '2023',
+                        language: 'Japanese',
+                        format: a.type === 'Movie' ? 'Movie' : 'Show/Anime',
+                        genre: (a.genres || []).slice(0, 2).map(g => g.name).join(' • ') || 'Anime',
+                        totalEpisodes: a.episodes || 24,
+                        runtimeMins: 24,
+                        poster: a.images?.jpg?.image_url || '',
+                        synopsis: a.synopsis || 'Detected via Jikan Anime.'
+                    })))
+            ];
+
+            // Progressive rendering: paint each API as soon as it resolves
+            await Promise.allSettled(
+                sources.map(p => p.then(items => addUnique(items)).catch(() => {}))
+            );
+
+            if (!controller.signal.aborted) {
+                if (merged.length > 0) searchCache.set(cacheKey, merged);
+                renderSearchResults(merged, query);
+                speedEl.textContent = `Done in ${Math.round(performance.now() - t0)}ms (${merged.length} results)`;
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="radar" class="w-4 h-4 t-accent-text"></i><span>Detect</span>`;
+                lucide.createIcons();
+            }
+        };
+
+        function detectLanguageFromMetadata(title, desc, genre, isIndiaStore) {
+            const text = `${title} ${desc} ${genre}`.toLowerCase();
+            if (/[\u0C00-\u0C7F]/.test(text) || /\b(telugu|tollywood|hyderabad|rajamouli|prabhas|allu arjun|kalki|pushpa|salaar)\b/.test(text)) return 'Telugu';
+            if (/[\u0900-\u097F]/.test(text) || /\b(hindi|bollywood|mumbai|mirzapur|panchayat|stree|jawan|pathaan)\b/.test(text)) return 'Hindi';
+            if (/[\uAC00-\uD7AF]/.test(text) || /\b(korean|seoul|k-drama|squid game|queen of tears)\b/.test(text)) return 'Korean';
+            if (/[\u3040-\u30FF\u4E00-\u9FAF]/.test(text) || /\b(japanese|tokyo|anime|manga)\b/.test(text)) return 'Japanese';
+            if (/[\u0B80-\u0BFF]/.test(text) || /\b(tamil|kollywood|chennai|vikram|jailer|leo)\b/.test(text)) return 'Tamil';
+            if (isIndiaStore && /\b(indian|india)\b/.test(text)) return 'Hindi';
+            return 'English';
+        }
+
+        function normalizeLanguage(lang) {
+            if (!lang) return 'English';
+            const l = lang.toLowerCase();
+            if (l.includes('hindi')) return 'Hindi';
+            if (l.includes('telugu')) return 'Telugu';
+            if (l.includes('korean')) return 'Korean';
+            if (l.includes('japanese')) return 'Japanese';
+            if (l.includes('tamil')) return 'Tamil';
+            if (l.includes('english')) return 'English';
+            return 'Other';
+        }
+
+        function renderSearchResults(results, query) {
+            const container = document.getElementById('search-results-container');
+            if (!results || results.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 t-bg-card rounded-2xl border t-border p-6">
+                        <p class="editorial-title text-xl font-bold t-text-primary">No match for "${escapeHtml(query)}"</p>
+                        <p class="text-xs t-text-muted mt-1 mb-4">Add it manually in any language in seconds.</p>
+                        <button onclick="showManualEntryForm('${escapeHtml(query)}')" class="px-5 py-2.5 rounded-full t-accent-bg text-xs font-bold transition">
+                            + Create "${escapeHtml(query)}" Entry
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = results.map((item, idx) => `
+                <div class="flex items-start gap-4 p-3.5 rounded-2xl t-bg-card border t-border transition shadow-xs">
+                    <div class="w-16 h-24 rounded-xl overflow-hidden t-inverted shrink-0 relative">
+                        ${item.poster 
+                            ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">`
+                            : ''
+                        }
+                        <div style="${item.poster ? 'display:none;' : 'display:flex;'}" class="w-full h-full t-inverted p-1.5 flex-col items-center justify-center text-center">
+                            <span class="editorial-title text-[10px] font-bold leading-tight line-clamp-3">${escapeHtml(item.title)}</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                            <span class="px-2 py-0.5 rounded-full mono-meta text-[10px] font-bold t-accent-soft">${escapeHtml(item.language)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold t-bg-elevated t-text-primary">${escapeHtml(item.format)}</span>
+                            <span class="mono-meta text-[11px] t-text-muted font-medium">${escapeHtml(item.year)}</span>
+                        </div>
+                        <h4 class="editorial-title text-lg font-bold t-text-primary truncate">${escapeHtml(item.title)}</h4>
+                        <p class="text-xs t-text-secondary line-clamp-2 mt-0.5 leading-relaxed">${escapeHtml(item.synopsis)}</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="addDetectedCandidate(${idx}, 'Watched')" class="px-3.5 py-1.5 rounded-full t-inverted text-[11px] font-bold transition">✓ Watched</button>
+                        <button onclick="addDetectedCandidate(${idx}, 'Watching')" class="px-3.5 py-1.5 rounded-full t-bg-elevated t-text-primary text-[11px] font-semibold transition">▶ Watching</button>
+                        <button onclick="addDetectedCandidate(${idx}, 'Watchlist')" class="px-3.5 py-1.5 rounded-full border t-border t-text-secondary text-[11px] font-semibold transition">+ Watchlist</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.addDetectedCandidate = async function (index, status) {
+            const candidate = detectedCandidates[index];
+            if (!candidate) return;
+            const newItem = {
+                id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                title: candidate.title,
+                originalTitle: candidate.originalTitle || candidate.title,
+                year: candidate.year,
+                language: candidate.language,
+                format: candidate.format,
+                genre: candidate.genre,
+                status,
+                rating: status === 'Watched' ? 5 : 0,
+                favorite: false,
+                dateNight: false,
+                episodesWatched: status === 'Watched' ? candidate.totalEpisodes : (status === 'Watching' ? 1 : 0),
+                totalEpisodes: candidate.totalEpisodes || 1,
+                runtimeMins: candidate.runtimeMins || 120,
+                poster: candidate.poster || '',
+                synopsis: candidate.synopsis,
+                notes: ''
+            };
+            await persistItem(newItem);
+            closeAddModal();
+            showToast(`Added "${newItem.title}" (${newItem.language})!`, "success");
+        };
+
+        window.showManualEntryForm = function (prefillTitle = '') {
+            document.getElementById('search-results-container').innerHTML = `
+                <form onsubmit="submitManualEntry(event)" class="t-bg-card border t-border rounded-2xl p-5 space-y-4">
+                    <h4 class="editorial-title text-xl font-bold t-text-primary border-b t-border pb-2.5">Custom Global Title Entry</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Title *</label>
+                            <input type="text" id="man-title" required value="${escapeHtml(prefillTitle)}" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                        </div>
+                        <div>
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Language *</label>
+                            <select id="man-lang" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                                <option value="Hindi">Hindi</option>
+                                <option value="Telugu">Telugu</option>
+                                <option value="Korean">Korean</option>
+                                <option value="English">English</option>
+                                <option value="Japanese">Japanese</option>
+                                <option value="Tamil">Tamil</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Format</label>
+                            <select id="man-format" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                                <option value="Movie">Movie</option>
+                                <option value="Series">Series</option>
+                                <option value="Show/Anime">Show / Anime</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Status</label>
+                            <select id="man-status" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                                <option value="Watched">Watched</option>
+                                <option value="Watching">Watching</option>
+                                <option value="Watchlist">Watchlist</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Year</label>
+                            <input type="text" id="man-year" value="2025" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                        </div>
+                        <div>
+                            <label class="block mono-meta text-[10px] font-bold uppercase tracking-wider t-text-muted mb-1">Episodes</label>
+                            <input type="number" id="man-eps" value="1" min="1" class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary">
+                        </div>
+                    </div>
+                    <textarea id="man-notes" rows="2" placeholder="Personal review or memory..." class="w-full px-3.5 py-2 rounded-xl t-bg-elevated border t-border text-sm t-text-primary"></textarea>
+                    <div class="flex justify-end gap-2">
+                        <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-full border t-border text-xs font-bold t-text-secondary">Cancel</button>
+                        <button type="submit" class="px-5 py-2 rounded-full t-accent-bg text-xs font-bold">Save to Archive</button>
+                    </div>
+                </form>
+            `;
+        };
+
+        window.submitManualEntry = async function (e) {
+            e.preventDefault();
+            const title = document.getElementById('man-title').value.trim();
+            const language = document.getElementById('man-lang').value;
+            const format = document.getElementById('man-format').value;
+            const status = document.getElementById('man-status').value;
+            const year = document.getElementById('man-year').value.trim() || '2025';
+            const totalEpisodes = Math.max(1, parseInt(document.getElementById('man-eps').value, 10) || 1);
+            const notes = document.getElementById('man-notes').value.trim();
+
+            await persistItem({
+                id: 'custom-' + Date.now(),
+                title, originalTitle: title, year, language, format,
+                genre: `${language} ${format}`, status,
+                rating: status === 'Watched' ? 5 : 0, favorite: false, dateNight: false,
+                episodesWatched: status === 'Watched' ? totalEpisodes : 0,
+                totalEpisodes, runtimeMins: format === 'Movie' ? 140 : 45,
+                poster: '', synopsis: '', notes
+            });
+            closeAddModal();
+            showToast(`Saved "${title}"!`, "success");
+        };
+
+        // -----------------------------------------------------------------
+        // 6. RENDERING & DRAWER
+        // -----------------------------------------------------------------
+        function getFilteredItems() {
+            return state.items.filter(item => {
+                if (state.filters.status === 'Favorites' && !item.favorite) return false;
+                if (state.filters.status !== 'All' && state.filters.status !== 'Favorites' && item.status !== state.filters.status) return false;
+                if (state.filters.format !== 'All' && item.format !== state.filters.format) return false;
+                if (state.filters.language !== 'All') {
+                    const known = ['English', 'Hindi', 'Telugu', 'Korean', 'Japanese', 'Tamil'];
+                    if (state.filters.language === 'Other' && known.includes(item.language)) return false;
+                    if (state.filters.language !== 'Other' && item.language !== state.filters.language) return false;
+                }
+                if (state.filters.search) {
+                    const q = state.filters.search.toLowerCase();
+                    const hay = `${item.title} ${item.originalTitle || ''} ${item.language} ${item.genre || ''} ${item.notes || ''}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+        }
+
+        function renderAll() {
+            renderHeroPosterDeck(state.items);
+            renderStats();
+            renderGrid();
+            lucide.createIcons();
+        }
+
+        function renderStats() {
+            const items = state.items;
+            const total = items.length;
+            const watchedCount = items.filter(i => i.status === 'Watched').length;
+            let totalMinutes = 0;
+            const langCounts = {};
+
+            for (const item of items) {
+                const eps = item.episodesWatched || (item.status === 'Watched' ? (item.totalEpisodes || 1) : 0);
+                const mins = item.runtimeMins || (item.format === 'Movie' ? 135 : 45);
+                totalMinutes += eps * mins;
+                const lang = item.language || 'English';
+                langCounts[lang] = (langCounts[lang] || 0) + 1;
+            }
+
+            const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-watched-sub').textContent = `${watchedCount} completed • ${total - watchedCount} queued`;
+            document.getElementById('stat-hours').textContent = Math.round(totalMinutes / 60);
+            document.getElementById('stat-lang-count').textContent = `${sortedLangs.length} Tongues`;
+
+            const bars = document.getElementById('language-breakdown-bars');
+            bars.innerHTML = sortedLangs.length === 0
+                ? `<span class="text-xs t-text-muted">No titles yet</span>`
+                : sortedLangs.map(([lang, count]) => `
+                    <button onclick="selectLanguageFilter('${escapeHtml(lang)}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full t-bg-elevated border t-border text-[11px] font-semibold t-text-primary transition">
+                        <span class="w-1.5 h-1.5 rounded-full t-accent-bg"></span>
+                        <span>${escapeHtml(lang)}</span>
+                        <span class="mono-meta t-text-muted font-bold">${count}</span>
+                    </button>
+                `).join('');
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('archive-grid');
+            const emptyState = document.getElementById('empty-state');
+            const emptyTitle = document.getElementById('empty-title');
+            const emptyDesc = document.getElementById('empty-desc');
+            const filtered = getFilteredItems();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                if (state.items.length === 0) {
+                    emptyTitle.textContent = 'Your archive is completely blank';
+                    emptyDesc.textContent = 'No preloaded shows here. Click Auto-Detect & Add to search any movie, series, or anime in milliseconds.';
+                } else {
+                    emptyTitle.textContent = 'No titles match this filter';
+                    emptyDesc.textContent = 'Try clearing your language, format, or status filter.';
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map((item, idx) => {
+                const progressPct = item.totalEpisodes > 1
+                    ? Math.min(100, Math.round(((item.episodesWatched || 0) / item.totalEpisodes) * 100))
+                    : (item.status === 'Watched' ? 100 : 0);
+
+                return `
+                    <article onclick="openDetailDrawer('${item.id}')" style="transition-delay: ${Math.min(idx * 45, 300)}ms;" class="apple-reveal poster-card group cursor-pointer rounded-3xl t-bg-card border t-border overflow-hidden t-shadow hover:-translate-y-1.5 flex flex-col">
+                        <div class="relative aspect-[2/3] w-full overflow-hidden t-inverted">
+                            ${item.poster 
+                                ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="poster-img w-full h-full object-cover">`
+                                : ''
+                            }
+                            <div style="${item.poster ? 'display:none;' : 'display:flex;'}" class="w-full h-full t-inverted p-5 flex-col justify-between">
+                                <span class="mono-meta text-[9px] uppercase tracking-[0.22em] t-accent-text font-bold">${escapeHtml(item.language)}</span>
+                                <p class="editorial-title text-2xl font-bold leading-snug text-center">${escapeHtml(item.title)}</p>
+                                <span class="mono-meta text-[10px] opacity-65 text-center">${escapeHtml(item.format)}</span>
+                            </div>
+
+                            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-1.5 pointer-events-none">
+                                <span class="px-2.5 py-1 rounded-full mono-meta text-[10px] font-bold bg-black/75 backdrop-blur-md text-white">${escapeHtml(item.language)}</span>
+                                <button onclick="event.stopPropagation(); toggleFavorite('${item.id}')" class="pointer-events-auto w-8 h-8 rounded-full bg-white/90 flex items-center justify-center shadow-xs hover:scale-110 transition">
+                                    <i data-lucide="heart" class="w-4 h-4 ${item.favorite ? 'fill-rose-600 text-rose-600' : 'text-neutral-800'}"></i>
+                                </button>
+                            </div>
+
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent p-3 pt-8">
+                                <span class="px-2.5 py-0.5 rounded-full mono-meta text-[10px] font-bold bg-white/90 text-neutral-900">${escapeHtml(item.status)}</span>
+                                ${item.totalEpisodes > 1 ? `
+                                    <div class="mt-2">
+                                        <div class="flex justify-between mono-meta text-[10px] text-white font-semibold mb-1">
+                                            <span>Ep ${item.episodesWatched || 0}/${item.totalEpisodes}</span>
+                                            <span>${progressPct}%</span>
+                                        </div>
+                                        <div class="w-full h-1 rounded-full bg-white/25 overflow-hidden">
+                                            <div class="h-full t-accent-bg rounded-full" style="width: ${progressPct}%"></div>
+                                        </div>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mono-meta text-[10px] t-text-muted font-medium mb-1">
+                                    <span>${escapeHtml(item.format)} • ${escapeHtml(item.year)}</span>
+                                    ${item.rating > 0 ? `<span class="t-accent-text font-bold">★ ${item.rating}.0</span>` : ''}
+                                </div>
+                                <h3 class="editorial-title text-lg sm:text-xl font-bold t-text-primary leading-snug line-clamp-1">${escapeHtml(item.title)}</h3>
+                                ${item.notes ? `<p class="text-xs t-text-muted italic line-clamp-1 mt-1">“${escapeHtml(item.notes)}”</p>` : ''}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            if (revealObserver) {
+                grid.querySelectorAll('.apple-reveal').forEach(el => revealObserver.observe(el));
+            }
+        }
+
+        window.openDetailDrawer = function (id) {
+            const item = state.items.find(i => i.id === id);
+            if (!item) return;
+            state.selectedItemId = id;
+            renderDrawerContent(item);
+            const backdrop = document.getElementById('detail-drawer-backdrop');
+            const drawer = document.getElementById('detail-drawer');
+            backdrop.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawer.classList.remove('drawer-enter');
+                drawer.classList.add('drawer-open');
+            });
+            lucide.createIcons();
+        };
+
+        window.closeDetailDrawer = function () {
+            state.selectedItemId = null;
+            const backdrop = document.getElementById('detail-drawer-backdrop');
+            const drawer = document.getElementById('detail-drawer');
+            drawer.classList.remove('drawer-open');
+            drawer.classList.add('drawer-enter');
+            setTimeout(() => backdrop.classList.add('hidden'), 280);
+        };
+
+        function renderDrawerContent(item) {
+            document.getElementById('drawer-content').innerHTML = `
+                <div class="sticky top-0 z-10 px-6 py-4 t-bg-glass border-b t-border flex items-center justify-between">
+                    <span class="mono-meta text-[10px] font-bold uppercase tracking-[0.2em] t-accent-text">Archive Dossier</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="deleteCurrentItem('${item.id}')" class="p-2 rounded-full t-text-muted hover:text-red-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <button onclick="closeDetailDrawer()" class="p-2 rounded-full t-bg-elevated t-text-primary transition"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    </div>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div class="flex gap-5 items-start">
+                        <div class="w-28 aspect-[2/3] rounded-2xl overflow-hidden t-inverted shrink-0">
+                            ${item.poster ? `<img src="${item.poster}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover">` : `<div class="w-full h-full p-3 flex items-center justify-center text-center editorial-title font-bold">${escapeHtml(item.title)}</div>`}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-full mono-meta text-[11px] font-bold t-accent-bg">${escapeHtml(item.language)}</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold t-bg-elevated t-text-primary">${escapeHtml(item.format)}</span>
+                                <span class="mono-meta text-xs t-text-muted">${escapeHtml(item.year)}</span>
+                            </div>
+                            <h2 class="editorial-title text-3xl font-bold t-text-primary leading-tight">${escapeHtml(item.title)}</h2>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <button onclick="toggleFavorite('${item.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${item.favorite ? 't-accent-soft t-border-strong' : 't-bg-elevated t-border t-text-primary'}">♥ ${item.favorite ? 'Favorited' : 'Favorite'}</button>
+                                <button onclick="toggleDateNight('${item.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${item.dateNight ? 't-inverted t-border-strong' : 't-bg-elevated t-border t-text-primary'}">✦ Watch Together</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl t-bg-elevated border t-border">
+                        <label class="block mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted mb-2.5">Watch Status</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            ${['Watched', 'Watching', 'Watchlist'].map(st => `
+                                <button onclick="updateItemField('${item.id}', 'status', '${st}')" class="py-2.5 rounded-xl text-xs font-bold transition ${item.status === st ? 't-inverted shadow-xs' : 't-bg-card t-text-secondary border t-border'}">${st}</button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    ${item.format !== 'Movie' ? `
+                        <div class="p-4 rounded-2xl t-bg-elevated border t-border">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted">Episodes</label>
+                                <span class="mono-meta text-xs font-bold t-text-primary">${item.episodesWatched || 0} / ${item.totalEpisodes || 1}</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <button onclick="stepEpisode('${item.id}', -1)" class="w-9 h-9 rounded-xl t-bg-card border t-border font-bold t-text-primary">−</button>
+                                <div class="flex-1 h-2.5 rounded-full bg-black/10 overflow-hidden">
+                                    <div class="h-full t-accent-bg rounded-full" style="width: ${Math.min(100, Math.round(((item.episodesWatched || 0) / (item.totalEpisodes || 1)) * 100))}%"></div>
+                                </div>
+                                <button onclick="stepEpisode('${item.id}', 1)" class="w-9 h-9 rounded-xl t-accent-bg font-bold">+1</button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="p-4 rounded-2xl t-bg-elevated border t-border flex items-center justify-between">
+                        <span class="mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted">Rating</span>
+                        <div class="flex items-center gap-1.5">
+                            ${[1, 2, 3, 4, 5].map(star => `
+                                <button onclick="updateItemField('${item.id}', 'rating', ${star})" class="text-2xl ${star <= (item.rating || 0) ? 't-accent-text' : 't-text-muted opacity-40'}">★</button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block mono-meta text-[10px] font-bold uppercase tracking-widest t-text-muted mb-1.5">Personal Note</label>
+                        <textarea id="drawer-notes-input" rows="3" class="w-full p-3.5 rounded-2xl t-bg-elevated border t-border text-sm t-text-primary">${escapeHtml(item.notes || '')}</textarea>
+                        <button onclick="saveDrawerNotes('${item.id}')" class="mt-2.5 w-full py-3 rounded-full t-accent-bg text-xs font-bold uppercase tracking-wider">Save Journal Note</button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        window.toggleFavorite = async (id) => { const i = state.items.find(x => x.id === id); if (i) await persistItem({ ...i, favorite: !i.favorite }); };
+        window.toggleDateNight = async (id) => { const i = state.items.find(x => x.id === id); if (i) await persistItem({ ...i, dateNight: !i.dateNight }); };
+        window.updateItemField = async (id, field, value) => {
+            const i = state.items.find(x => x.id === id);
+            if (!i) return;
+            const updates = { [field]: value };
+            if (field === 'status' && value === 'Watched') updates.episodesWatched = i.totalEpisodes || 1;
+            await persistItem({ ...i, ...updates });
+            if (state.selectedItemId === id) renderDrawerContent({ ...i, ...updates });
+        };
+        window.stepEpisode = async (id, delta) => {
+            const i = state.items.find(x => x.id === id);
+            if (!i) return;
+            const max = i.totalEpisodes || 1;
+            const next = Math.max(0, Math.min(max, (i.episodesWatched || 0) + delta));
+            const updated = { ...i, episodesWatched: next, status: next >= max ? 'Watched' : (next > 0 ? 'Watching' : i.status) };
+            await persistItem(updated);
+            if (state.selectedItemId === id) renderDrawerContent(updated);
+        };
+        window.saveDrawerNotes = async (id) => {
+            const i = state.items.find(x => x.id === id);
+            if (!i) return;
+            await persistItem({ ...i, notes: document.getElementById('drawer-notes-input').value.trim() });
+            showToast("Note saved!", "success");
+        };
+        window.deleteCurrentItem = async (id) => { await removeItem(id); closeDetailDrawer(); showToast("Removed", "info"); };
+
+        // Filter wiring
+        document.querySelectorAll('.status-pill').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.status-pill').forEach(b => {
+                b.classList.remove('active', 't-inverted', 'font-bold', 'shadow-xs');
+                b.classList.add('t-bg-card', 't-text-secondary', 'border', 't-border', 'font-semibold');
+            });
+            btn.classList.add('active', 't-inverted', 'font-bold', 'shadow-xs');
+            btn.classList.remove('t-bg-card', 't-text-secondary', 'border', 't-border', 'font-semibold');
+            state.filters.status = btn.dataset.status;
+            renderAll();
+        }));
+
+        document.querySelectorAll('.format-pill').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.format-pill').forEach(b => {
+                b.classList.remove('active', 't-bg-card', 't-text-primary', 'font-bold', 'shadow-xs');
+                b.classList.add('t-text-secondary', 'font-semibold');
+            });
+            btn.classList.add('active', 't-bg-card', 't-text-primary', 'font-bold', 'shadow-xs');
+            btn.classList.remove('t-text-secondary', 'font-semibold');
+            state.filters.format = btn.dataset.format;
+            renderAll();
+        }));
+
+        document.querySelectorAll('.lang-pill').forEach(btn => btn.addEventListener('click', () => selectLanguageFilter(btn.dataset.lang)));
+
+        window.selectLanguageFilter = function (lang) {
+            const known = ['All', 'English', 'Hindi', 'Telugu', 'Korean', 'Japanese', 'Tamil', 'Other'];
+            const targetLang = known.includes(lang) ? lang : 'Other';
+            state.filters.language = targetLang;
+            document.querySelectorAll('.lang-pill').forEach(b => {
+                if (b.dataset.lang === targetLang) {
+                    b.classList.add('active', 't-accent-bg', 'font-bold', 'shadow-xs');
+                    b.classList.remove('t-bg-card', 't-text-primary', 'border', 't-border', 'font-semibold');
+                } else {
+                    b.classList.remove('active', 't-accent-bg', 'font-bold', 'shadow-xs');
+                    b.classList.add('t-bg-card', 't-text-primary', 'border', 't-border', 'font-semibold');
+                }
+            });
+            renderAll();
+        };
+
+        window.resetFilters = function () {
+            state.filters = { status: 'All', format: 'All', language: 'All', search: '' };
+            const searchEl = document.getElementById('library-search-input');
+            if (searchEl) searchEl.value = '';
+            document.querySelector('.status-pill[data-status="All"]').click();
+            document.querySelector('.format-pill[data-format="All"]').click();
+            selectLanguageFilter('All');
+        };
+
+        document.getElementById('library-search-input')?.addEventListener('input', (e) => {
+            state.filters.search = e.target.value;
+            renderAll();
+        });
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl t-inverted text-xs font-semibold t-shadow-float transition-all duration-300';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full t-accent-bg shrink-0"></span><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedTheme();
+            lucide.createIcons();
+            initButterCursor();
+            initAppleScrollEngine();
+            initFirebase();
+        });
+    </script>
+</body>
+</html>
